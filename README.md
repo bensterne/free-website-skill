@@ -31,28 +31,8 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
    
    Not sure what you want yet? Ask for a demo instead.
    
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), suggests free themes with live demos, and builds your site. You'll preview it in your browser at `localhost`.
-6. **Create a free Cloudflare account when prompted.** The agent runs `npx cf auth login`, which opens your browser. Sign up at <https://dash.cloudflare.com/sign-up> if you don't have an account — the free plan needs no credit card. You sign in yourself; never share passwords or codes in chat.
-7. **Publish.** The agent runs `npx cf deploy` and gives you a live link like `https://your-site.workers.dev`. Open it, check it on your phone, and tell the agent anything you want changed.
-8. **Optional — get your own web address (domain).** Buy one from [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (at cost) or [Porkbun](https://porkbun.com), then have the skill connect it. This is the only paid step. See [Where to buy a domain](#where-to-buy-a-domain).
-9. **Optional — write posts yourself later with Obsidian.** The skill can put your site on GitHub, turn on automatic publishing, and walk you through setting up Obsidian as a free CMS. See [Editing your site with Obsidian](#editing-your-site-with-obsidian-free-cms).
-10. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
-11. **Keep your domain.** Domains renew automatically each year (about $10–12/yr for a `.com`). Put a reminder in your calendar. If you only use the free `workers.dev` address, there's nothing to renew.
-
-### Terminal users
-
-```bash
-# Install OpenCode (macOS/Linux)
-curl -fsSL https://opencode.ai/v2/install | bash
-# or: brew install anomalyco/tap/opencode-v2
-
-# Make a folder for your site and start OpenCode in it
-mkdir -p ~/my-website
-cd ~/my-website
-opencode
-```
-
-Then pick a free model with `/models`, add the skill from step 4, and paste a prompt from step 5.
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), suggests free themes with live demos, and builds your site. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
+6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Free themes you can start from
 
