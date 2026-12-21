@@ -1,0 +1,53 @@
+# Make a Free Website — Checklist
+
+A simple website that costs nothing to run. Only a domain (optional) costs money, about $10–12 a year.
+
+## Build it
+
+- [ ] Write one sentence about your site (name, who it's for, what it shows)
+- [ ] Install **OpenCode Desktop** from <https://opencode.ai/desktop>
+- [ ] Open OpenCode and pick a model marked **Free** (no account needed)
+- [ ] Get this repo (download the ZIP or `git clone`) and open its folder in OpenCode
+- [ ] Type: `Use the make-free-website skill to build me a website.`
+- [ ] Answer the skill's questions (content, pages, look, whether you want a blog/CMS)
+- [ ] Pick a free theme from the skill's suggestions (or browse <https://astro.build/themes/1/?price%5B%5D=free> and paste a link) or ask for a custom design
+- [ ] If asked: install Node.js 22.18+ from <https://nodejs.org> (the skill helps)
+- [ ] Look at the preview (`http://localhost:4321`) and request changes until you like it
+
+## Publish it
+
+- [ ] Create a free Cloudflare account at <https://dash.cloudflare.com/sign-up> (no credit card) when the agent asks
+- [ ] Complete the browser sign-in for `npx cf auth login`
+- [ ] Let the agent run `npx cf deploy`
+- [ ] Open your live `https://your-site.workers.dev` link and check it on your phone
+
+## Optional: your own domain (~$10–12/yr)
+
+- [ ] Pick a name (short, easy to spell, no hyphens/numbers if possible)
+- [ ] Buy from Cloudflare Registrar (at cost) or Porkbun — the only paid step
+- [ ] Connect it: Cloudflare dashboard → Workers & Pages → your site → Settings → Domains & Routes → Add → Custom domain
+- [ ] Verify `https://your-name.com` works (and `www` if you added it)
+- [ ] Note the renewal date (auto-renews each year)
+
+## Optional: write posts yourself with Obsidian (free CMS)
+
+- [ ] Create a free GitHub account at <https://github.com>
+- [ ] Agent puts your site on GitHub and connects Workers Builds (auto-publish on push)
+- [ ] Install Obsidian from <https://obsidian.md> and open your website folder as a vault
+- [ ] Obsidian settings: new notes go to the posts folder, attachments to an `images` subfolder, turn off Wikilinks
+- [ ] Enable the **Templates** core plugin and point it at `templates/`
+- [ ] Install the **Git** community plugin (obsidian-git) — or use GitHub Desktop instead
+- [ ] Write a test post from the template and publish it
+- [ ] Watch Cloudflare rebuild and see the post live (usually 1–3 minutes)
+- [ ] Keep the `WRITING.md` file the agent writes in your site folder
+
+## Later
+
+- [ ] To change the site: reopen its folder in OpenCode and describe the change
+- [ ] Without GitHub: ask the agent to run `npx cf deploy` again
+- [ ] With GitHub: push the change (Obsidian Git or GitHub Desktop) and wait for the automatic deploy
+- [ ] Renew your domain each year (or keep using the free `workers.dev` address)
+
+---
+
+Prices and free-tier limits checked December 2026. Full details and official links: [README.md](README.md).
