@@ -21,9 +21,22 @@ Sources: <https://developers.cloudflare.com/workers/static-assets/billing-and-li
 | Item | Details |
 | --- | --- |
 | Free models | OpenCode offers models that are free to use, **no account needed**. Pick one in the model picker (`/models` in the terminal app). |
-| Limits | Free models have daily request limits and the lineup changes over time; some are "limited time" previews. If one is exhausted or removed, switch to another free model or try later. |
+| Limits | Free models have daily request limits and the lineup changes over time; most are "limited time" previews. If one is exhausted or removed, switch to another free model or try later. |
 | Paid options (optional) | OpenCode Go ($10/month) or bringing your own provider key/subscription; never required for this workflow. |
-| Privacy | Don't paste secrets, passwords, or card details into chat. Free models may have different data-retention terms — see the models page for current details. |
+| Privacy | Don't paste secrets, passwords, or card details into chat. Free models differ in retention/training terms and some log requests — see below and the models page. |
+
+**Free models checked December 2026** (rotate often — check the picker):
+
+| Model | Maker | Notes for this workflow |
+| --- | --- | --- |
+| **Muse Ember 1.1** | Meta (US) | **Recommended.** Strong coding/agent scores; only offered in some regions; data retained 30 days, not used for training. |
+| **Nemotron 3.5 Lightning** | NVIDIA (US) | **Fallback if Muse isn't listed.** Fast small model; fine for simple sites, less reliable on long multi-step coding; NVIDIA trial endpoint logs requests (don't send confidential data). |
+| DeepSeek V4.1 Flash 1214 | DeepSeek (CN) | Strongest free coder of the group; zero retention, not used for training. |
+| SubQ Savant 1.4 | Subquadratic (US) | Capable coder; slow; has its own daily request limit; requests retained and may be reviewed for misuse. |
+| Nemotron 3.5 Super VL | NVIDIA (US) | Vision-focused model; weak on agentic coding tests; trial endpoint logs requests. |
+| MiMo-V2.6-Flash | Xiaomi (CN) | Mid-tier coding; not listed in OpenCode's retention exceptions (standard zero-retention applies). |
+| Hy4 flash | Tencent (CN) | Small/fast; weak on coding-agent benchmarks. |
+| Big Pickle, Iceman, Flint 1.1 | Undisclosed (stealth) | Unknown origin. Data may be used to improve the model during the free period. |
 
 Sources: <https://opencode.ai/> · <https://opencode.ai/docs/models/> · <https://opencode.ai/docs/console/models/>
 
