@@ -25,7 +25,9 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 
 ## Free themes you can start from
 
-The skill can pick a theme for you in the background — from your description, a screenshot, or a link to a site you like — and tell you which free theme it chose. Want to choose yourself? Here are free, open-source themes it recommends (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click. Either way, **you can change anything — colors, fonts, layout, images, text, everything.**
+The skill asks what kind of site it is — personal homepage, portfolio, blog/writing, or small business — then starts from the default free theme for that type (custom minimal for a personal homepage, AstroWind for portfolio/business, Astro Paper for blogs). Then share some inspiration: a screenshot in your folder or chat, a link to a site you love, or a few words about the vibe, and it styles the site to match. Either way, **you can change anything — colors, fonts, layout, images, text, everything.**
+
+Want to see or pick a theme yourself? Here are the free, open-source themes the skill uses (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click:
 
 | Theme | Best for | Live demo | Where posts live |
 | --- | --- | --- | --- |
@@ -58,7 +60,7 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
    
    Not sure what you want yet? Ask for a demo instead.
    
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), picks a free theme that fits (or lets you choose from live demos), asks a few quick questions, and builds your site around your request. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, starts from the default free theme for that type, styles it to any inspiration you shared, asks a few quick questions, and builds your site around your request. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
 6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Where to buy a domain
@@ -93,7 +95,7 @@ The full step-by-step walkthrough is in [skills/make-free-website/references/cms
 ## What the skill does for you
 
 1. Checks your computer has Node.js (and helps install it if not).
-2. Shows free theme options with live demos — or builds a clean custom design. That's your first choice.
+2. Asks what kind of site it is, starts from the default free theme for that type, and styles it to any inspiration you share (screenshot, link, or words).
 3. Asks a few plain questions and writes down a one-page brief.
 4. Creates the Astro project, replaces demo content with yours, and gets it looking right.
 5. Checks the build, links, mobile layout, accessibility, and page metadata.

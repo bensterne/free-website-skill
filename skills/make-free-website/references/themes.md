@@ -1,12 +1,25 @@
-# Free themes: recommendations, directories, and vetting
+# Free themes: defaults by site type, curated options, directories, and vetting
 
-The skill offers a short curated list plus links so the user can browse more. Everything in
-the curated list is MIT-licensed, free, and maintained (checked December 2026). Always verify
-before adopting — themes age.
+The skill asks one question — what kind of site is it? — then starts from the default theme for
+that type. Alternatives are here if the user asks to see more, sends their own theme link, or
+their inspiration points elsewhere. Everything in the curated list is MIT-licensed, free, and
+maintained (checked December 2026). Always verify before adopting — themes age.
 
-## Curated options to present
+## Default theme by site type
 
-Show **3 options + "pick for me" + "custom minimal"**, each with the live demo link.
+| Site type | Default | Demo |
+| --- | --- | --- |
+| Personal homepage | **Custom minimal** — agent builds a clean simple page (no theme) | — |
+| Portfolio | **AstroWind** | <https://astrowind.vercel.app/> |
+| Blog / writing | **Astro Paper** | <https://astro-paper.pages.dev/> |
+| Small business / landing page | **AstroWind** | <https://astrowind.vercel.app/> |
+
+Tell the user in one sentence what you're starting from and that everything can be changed. Don't
+make them pick a theme unless they ask.
+
+## Curated options (if the user asks for alternatives)
+
+Show 2–3 fitting alternatives with live demo links, plus the directories below for browsing.
 
 | Theme | Best for | Demo | Repo | Posts folder | Key frontmatter |
 | --- | --- | --- | --- | --- | --- |
@@ -24,7 +37,7 @@ For every theme, the authoritative source of content paths and frontmatter is it
 
 ## Directories: let the user browse
 
-Share these links when presenting choices:
+Share these links when the user wants to browse:
 
 - **Astro official themes directory — free only:** <https://astro.build/themes/1/?price%5B%5D=free>
   Add a category with `&categories%5B%5D=blog`, `&categories%5B%5D=portfolio`, `&categories%5B%5D=landing-page`, or `&categories%5B%5D=docs` (example: <https://astro.build/themes/1/?price%5B%5D=free&categories%5B%5D=blog>). The directory mixes paid and free listings, and "free" entries can still promote paid services — check each one.

@@ -43,7 +43,7 @@ Assume the user is **not** a developer and may never have used AI or a terminal.
 
 Ask one quick question (if it isn't already clear from their message):
 
-- What kind of site do they want (personal homepage, portfolio, blog/writing, small business/landing)? If they're not sure, that's fine — the next step shows free examples to pick from.
+- **What kind of site is it?** Personal homepage · Portfolio · Blog / writing · Small business / landing page. If they're not sure, suggest a personal homepage and say it can change later.
 
 Check the environment silently with the shell:
 
@@ -57,37 +57,37 @@ git --version   # optional; needed only for GitHub steps later
 - Don't fix things the user didn't ask about. Git can wait until Phase 9.
 - Project folder: run `pwd` and `ls -A`, and note any files the user placed there (logo, photos, text, or a design screenshot). Ask only if it's unclear from the name whether an image is site content or a design reference. If you're in an empty folder the user created for the site (or one with only files they added for it), that's the project folder — build in it directly. If you're in their home directory, Downloads, Desktop, or an unrelated project, create `~/sites/<site-slug>` in Phase 4 and tell the user the path. Never overwrite a non-empty folder or build inside this skill's repo.
 
-## Phase 2 — Pick a look
+## Phase 2 — Default theme and inspiration
 
-Read `references/themes.md`. This is the fun first choice — get to it quickly.
+Read `references/themes.md` (defaults table at the top).
 
-**The site the user asked for is the goal; a theme is just a starting point to get there.** Honor their description, files in the folder, and any reference (screenshot, image in the folder, or link to a site they like) first.
+**Start from the default theme for their site type — don't make them pick a theme:**
 
-**Default: handle the theme in the background.** Pick the best-fit free theme yourself from their description, site type, folder files, and any reference — or custom minimal if that fits better. Then tell them in one sentence which one you chose, and that colors, fonts, layout, images, and text can all be changed. Don't make them choose unless they want to.
+| Site type | Default starting point |
+| --- | --- |
+| Personal homepage | Custom minimal — a clean, simple page built for them (no theme) |
+| Portfolio | AstroWind (<https://astrowind.vercel.app/>) |
+| Blog / writing | Astro Paper (<https://astro-paper.pages.dev/>) |
+| Small business / landing page | AstroWind (<https://astrowind.vercel.app/>) |
 
-This covers:
-- Their prompt already describes the site they want (site type, style, or a look/reference).
-- They asked for a demo, or said they don't care what it looks like.
-- If their prompt gives you too little to choose from (no site type, no reference, no style words), ask the Phase 1 question first; if they still don't mind, just pick.
-
-**If they ask to see options or seem unsure**, show the menu instead:
-
-- **3 concrete free options** that fit their site type, each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
-- **"Let me pick for you"** and **"Something custom and minimal"**.
-- Tell them they can also browse more free themes themselves at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link they like.
+- Tell them in one sentence what you're starting from, e.g. "I'll start from Astro Paper, a clean free blog theme — you can change anything." Include its live demo link once so they can see it.
 - Reassure them: a theme is only a starting point — **colors, fonts, layout, images, and text can all be changed.** Picking one doesn't lock them in.
 
-Handling their answer:
+**Then invite inspiration — one light question:**
 
-- Suggested theme chosen → use it.
-- Custom chosen → build a clean minimal design with Astro only (no theme).
-- "You pick" → choose the best fit for their site type and say why in one sentence.
-- External theme link/name → vet it with the checklist in `references/themes.md` **before** building: free license, maintained, supports current Astro (v7 as of Dec 2026), builds locally, Markdown posts with frontmatter, no paid services or accounts required, no tracking. If it fails or is paid, say so plainly and offer the closest free alternative.
+"Have a site or look you love? Drop a screenshot in your folder, paste a link, or describe the vibe — I'll style the site to match." If they don't have one, just carry on.
+
+**The site the user asked for is the goal; the theme is just the starting point.** Honor their description and any reference (screenshot, image in the folder, or link) first.
+
 - Inspiration image or reference site (attached in chat, in the project folder, or a link) → treat it as **style guidance, not a template to clone**:
   1. Images: if the current model can't read images, say so and ask for a short description of the look (or suggest switching to a vision-capable model) — never pretend to have seen an image. A link: try fetching the page (and its CSS) to read colors, fonts, and layout; if it can't be fetched or is mostly JavaScript, ask for a screenshot or a plain description.
   2. Pull out what matters: color palette, fonts/type feel, spacing and density, photo style, and the layout structure (hero, nav, cards, sections). Use the reference only as guidance — never ship the screenshot or the other site's assets.
-  3. Pick the free theme closest to it (or custom minimal if the layout is simple), then adapt CSS tokens, fonts, spacing, and section order toward the reference during Phase 5.
+  3. Keep the default theme — or switch to another curated free theme or custom minimal if the reference clearly needs a different structure — then adapt CSS tokens, fonts, spacing, and section order toward the reference during Phase 5.
   4. Don't copy another site's branding, logo, photos, text, or code. Say plainly: "I'll get you a close match in style, not an exact pixel copy." Record the choice in `SITE.md` (e.g. "Astro Paper, styled after user's reference image").
+
+**Only if they ask to see options or want a different theme:** show 2–3 fitting alternatives from the curated list in `references/themes.md` (Astro Cactus, Astro Paper, AstroWind, Firefly, custom minimal) with live demo links and "free & open source (MIT)". Mention they can also browse more free themes at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link. If they paste an external theme link/name, vet it with the checklist in `references/themes.md` **before** building: free license, maintained, supports current Astro (v7 as of Dec 2026), builds locally, Markdown posts with frontmatter, no paid services or accounts required, no tracking. If it fails or is paid, say so plainly and offer the closest free alternative.
+
+**Demo request:** use the default for the site type they name (or personal homepage if they have no preference), say which one you picked, and skip to Phase 4.
 
 Record the choice in `SITE.md` when the folder exists (Phase 4).
 
@@ -95,7 +95,7 @@ Record the choice in `SITE.md` when the folder exists (Phase 4).
 
 ### Demo mode
 
-Skip the interview. Choose a recommended free theme that fits (default: a polished personal homepage with a blog), fill it with tasteful sample content that is clearly placeholder (no lorem ipsum, no real person's contact details), and mark sample copy so it's easy to replace. Mention in one sentence that the theme, text, and images can all be swapped later. Go straight to Phase 4.
+Skip the interview. Use the Phase 2 default for their site type, fill it with tasteful sample content that is clearly placeholder (no lorem ipsum, no real person's contact details), and mark sample copy so it's easy to replace. Mention in one sentence that the theme, text, and images can all be swapped later. Go straight to Phase 4.
 
 ### Full interview
 
