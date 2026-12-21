@@ -4,12 +4,11 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 
 ## Build it
 
-- [ ] Write one sentence about your site (name, who it's for, what it shows)
 - [ ] Open your coding agent — use one you already have (Claude Code, Cursor, etc.), or install OpenCode Desktop (free) from <https://opencode.ai/desktop>
 - [ ] Pick a model (with OpenCode: choose one marked **Free**; no account needed)
 - [ ] Get this repo (download the ZIP or `git clone`) and open its folder in your agent (OpenCode loads the skill automatically; with other agents copy `skills/make-free-website` into their skills folder)
-- [ ] Type: `Use the make-free-website skill to build me a website.`
-- [ ] Answer the skill's questions (content, pages, look, whether you want a blog/CMS)
+- [ ] Type: `Use the make-free-website skill to build me a website: [one sentence about your site]` — or, if you're not sure yet: `Use the make-free-website skill to make me a demo website — I'll customize it later.`
+- [ ] Answer the skill's questions (content, pages, look, whether you want a blog/CMS) — skipped if you asked for a demo
 - [ ] Pick a free theme from the skill's suggestions (or browse <https://astro.build/themes/1/?price%5B%5D=free> and paste a link) or ask for a custom design
 - [ ] If asked: install Node.js 22.18+ from <https://nodejs.org> (the skill helps)
 - [ ] Look at the preview (`http://localhost:4321`) and request changes until you like it

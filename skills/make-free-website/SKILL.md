@@ -1,6 +1,6 @@
 ---
 name: Make a Free Website
-description: Build and publish a small personal website (portfolio, blog, or small business site) with Astro and Cloudflare Workers for $0 plus an optional ~$11/year domain, guiding people step by step even if they have never coded or used AI. Covers picking a free theme, previewing, deploying, connecting a cheap domain, and optional auto-publish with an Obsidian-based CMS. Use when someone wants a free or cheap personal site, asks about free website hosting, Astro themes, Cloudflare Workers static sites, cheap domains, or editing a site with Obsidian.
+description: Build and publish a small personal website (portfolio, blog, or small business site) with Astro and Cloudflare Workers for $0 plus an optional ~$11/year domain, guiding people step by step even if they have never coded or used AI. Covers picking a free theme, previewing, deploying, connecting a cheap domain, and optional auto-publish with an Obsidian-based CMS; can also generate a demo site from a short prompt to customize later. Use when someone wants a free or cheap personal site or demo site, asks about free website hosting, Astro themes, Cloudflare Workers static sites, cheap domains, or editing a site with Obsidian.
 ---
 
 # Make a Free Website
@@ -60,6 +60,16 @@ git --version   # optional; needed only for GitHub steps later
 
 ## Phase 2 — Interview and site brief
 
+### Demo mode
+
+If the user asks for a demo site, or says they don't know what they want yet, **skip the interview**:
+
+- Ask at most one optional question ("What kind of site should the demo be — personal homepage, portfolio, or blog?"). If they don't care, default to a polished personal homepage with a blog.
+- Pick a recommended free theme that fits, fill it with tasteful sample content that is clearly placeholder (no lorem ipsum, no real person's contact details). Mark sample copy so it's easy to replace.
+- Continue straight to building and previewing. Mention in one sentence that the theme, text, and images can all be swapped later.
+
+### Full interview
+
 Ask these conversationally, suggesting sensible defaults. Don't interrogate — 5–7 quick questions is plenty.
 
 1. Site name/title and a one-sentence description.
@@ -71,11 +81,13 @@ Ask these conversationally, suggesting sensible defaults. Don't interrogate — 
 
 If the user doesn't care about something, pick a sensible default and say so.
 
-Once the project folder exists (Phase 4), save the brief as `SITE.md` in the project root: title, purpose, pages, content notes, look, domain status, CMS decision (yes/no/undecided). Confirm the summary in chat before building.
+Once the project folder exists (Phase 4), save the brief as `SITE.md` in the project root: title, purpose, pages, content notes, look, domain status, CMS decision (yes/no/undecided), and whether this is a **demo** site. Confirm the summary in chat before building (in demo mode, just state what you're building in one sentence and proceed).
 
 ## Phase 3 — Pick a look
 
-Read `references/themes.md`. Present:
+Read `references/themes.md`. In demo mode, choose the best-fit theme yourself, say which one you picked and that they can switch later, and go straight to building.
+
+Otherwise, present:
 
 - **3 concrete free options** that fit their site type, each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
 - **"Let me pick for you"** and **"Something custom and minimal"**.
