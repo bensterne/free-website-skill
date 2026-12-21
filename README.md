@@ -22,13 +22,13 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
 1. **Write one sentence about your site.** What is it called, who is it for, and what should it show? A rough sentence is fine — the skill helps you flesh it out.
-2. **Install OpenCode Desktop.** Download it from <https://opencode.ai/desktop> and install it like any other app. It's free and works on macOS, Windows, and Linux — no terminal needed. (Prefer the terminal? See [Terminal install](#terminal-users) below.)
-3. **Pick a free model in OpenCode.** Open the model picker (in the terminal app, type `/models`) and choose any model marked **Free**. No account or API key is needed.
-4. **Get this repo and open its folder in OpenCode.**
-   - Easiest: [download the ZIP](https://github.com/bensterne/make-free-website-skill/archive/refs/heads/main.zip), unzip it, then in OpenCode choose **Open Folder** and select the `make-free-website-skill` folder.
-   - The skill is already registered for this folder (via `opencode.json`), so nothing else to install.
+2. **Open your coding agent.** Use whatever AI coding agent you already have — Claude Code, Cursor, and others that support `SKILL.md` skills all work. Don't pay for one? Install [OpenCode Desktop](https://opencode.ai/desktop): free, works on macOS, Windows, and Linux, and needs no terminal. (The steps below assume OpenCode Desktop — other agents are similar. Prefer the terminal? See [Terminal users](#terminal-users) below.)
+3. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose any model marked **Free** — no account or API key needed. If you're using another agent, just use your usual model.
+4. **Get this repo and open it with your agent.**
+   - Easiest: [download the ZIP](https://github.com/bensterne/make-free-website-skill/archive/refs/heads/main.zip), unzip it, then open the `make-free-website-skill` folder in your agent (in OpenCode: **Open Folder**).
+   - With OpenCode, the skill is already registered for this folder (via `opencode.json`), so nothing else to install. With another agent, copy `skills/make-free-website` into its skills folder (for Claude Code, `~/.claude/skills/` or `.claude/skills/` in the folder; check your agent's docs for others) and open the folder.
    - To use the skill in *any* folder, see [Install the skill for all projects](#install-the-skill-for-all-projects).
-5. **Start the skill.** In the OpenCode chat, type:
+5. **Start the skill.** In the chat, type:
    > Use the make-free-website skill to build me a website.
    
    Answer its questions. It will check that your computer has what it needs (and help you install Node.js if not), suggest free themes with live demos, and build your site. You'll preview it in your browser at `localhost`.
@@ -36,7 +36,7 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 7. **Publish.** The agent runs `npx cf deploy` and gives you a live link like `https://your-site.workers.dev`. Open it, check it on your phone, and tell the agent anything you want changed.
 8. **Optional — get your own web address (domain).** Buy one from [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (at cost) or [Porkbun](https://porkbun.com), then have the skill connect it. This is the only paid step. See [Where to buy a domain](#where-to-buy-a-domain).
 9. **Optional — write posts yourself later with Obsidian.** The skill can put your site on GitHub, turn on automatic publishing, and walk you through setting up Obsidian as a free CMS. See [Editing your site with Obsidian](#editing-your-site-with-obsidian-free-cms).
-10. **Making changes later.** Reopen the site folder in OpenCode and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
+10. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 11. **Keep your domain.** Domains renew automatically each year (about $10–12/yr for a `.com`). Put a reminder in your calendar. If you only use the free `workers.dev` address, there's nothing to renew.
 
 ### Terminal users
