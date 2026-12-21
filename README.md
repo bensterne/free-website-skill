@@ -23,26 +23,9 @@ steps below use OpenCode Desktop since it's free and easy to start with.
 
 Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
 
-## Your to-do list
-
-A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
-
-1. **Make a folder for your website.** Create an empty folder somewhere easy to find — for example `Documents/my-website`. This is where your site's files will live, and the folder you'll reopen later to make changes. Leave it empty for now; the skill fills it in.
-2. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.). Open the website folder from step 1 in your agent (in OpenCode: **Open Folder**).
-3. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding).
-4. **Add the skill.** In OpenCode, just paste this message:
-   > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
-5. **Start the skill.** In the chat, paste the prompt with a sentence (or two) about the site you want:
-   > Use the make-free-website skill to build me a website: [describe your site here]
-   
-   Not sure what you want yet? Ask for a demo instead.
-   
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), suggests free themes with live demos, and builds your site. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
-6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
-
 ## Free themes you can start from
 
-The skill shows you options with live demos and applies the one you pick. Here are the free, open-source themes it recommends (all MIT licensed — free to use and modify, just keep the license file):
+The first thing the skill does is help you pick a look. Here are free, open-source themes it recommends (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click:
 
 | Theme | Best for | Live demo | Where posts live |
 | --- | --- | --- | --- |
@@ -58,6 +41,23 @@ Prefer to browse yourself? These directories list lots of free Astro themes:
 - **Awesome Astro (community list):** <https://github.com/one-aalam/awesome-astro>
 
 Found one you like? Paste the link into OpenCode. The skill checks it first: free license, still maintained, works with the current Astro version, and has Markdown posts (so Obsidian works later). Some listings in directories are paid or only free in name — the skill will tell you if your pick won't work and suggest a free alternative. More detail: [skills/make-free-website/references/themes.md](skills/make-free-website/references/themes.md).
+
+## Your to-do list
+
+A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
+
+1. **Make a folder for your website.** Create an empty folder somewhere easy to find — for example `Documents/my-website`. This is where your site's files will live, and the folder you'll reopen later to make changes. Leave it empty for now; the skill fills it in.
+2. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.). Open the website folder from step 1 in your agent (in OpenCode: **Open Folder**).
+3. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding).
+4. **Add the skill.** In OpenCode, just paste this message:
+   > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
+5. **Start the skill.** In the chat, paste the prompt with a sentence (or two) about the site you want:
+   > Use the make-free-website skill to build me a website: [describe your site here]
+   
+   Not sure what you want yet? Ask for a demo instead.
+   
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), shows free themes with live demos, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
+6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Where to buy a domain
 
@@ -91,8 +91,8 @@ The full step-by-step walkthrough is in [skills/make-free-website/references/cms
 ## What the skill does for you
 
 1. Checks your computer has Node.js (and helps install it if not).
-2. Asks a few plain questions and writes down a one-page brief.
-3. Helps you pick a free theme — or builds a clean custom design.
+2. Shows free theme options with live demos — or builds a clean custom design. That's your first choice.
+3. Asks a few plain questions and writes down a one-page brief.
 4. Creates the Astro project, replaces demo content with yours, and gets it looking right.
 5. Checks the build, links, mobile layout, accessibility, and page metadata.
 6. Signs you in to Cloudflare (in your browser) and publishes the site for free.

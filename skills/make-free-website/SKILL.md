@@ -41,11 +41,9 @@ Assume the user is **not** a developer and may never have used AI or a terminal.
 
 ## Phase 1 — Get oriented
 
-Ask briefly:
+Ask one quick question (if it isn't already clear from their message):
 
-- What kind of site do they want (personal homepage, portfolio, blog/writing, small business/landing)?
-- Do they already own a domain or have a Cloudflare account? (No problem either way.)
-- Do they have text, photos, or a logo ready, or should we start with placeholders?
+- What kind of site do they want (personal homepage, portfolio, blog/writing, small business/landing)? If they're not sure, that's fine — the next step shows free examples to pick from.
 
 Check the environment silently with the shell:
 
@@ -59,40 +57,15 @@ git --version   # optional; needed only for GitHub steps later
 - Don't fix things the user didn't ask about. Git can wait until Phase 9.
 - Project folder: run `pwd` and `ls -A`. If you're in an empty folder the user created for the site (or one with only files they added for it), that's the project folder — build in it directly. If you're in their home directory, Downloads, Desktop, or an unrelated project, create `~/sites/<site-slug>` in Phase 4 and tell the user the path. Never overwrite a non-empty folder or build inside this skill's repo.
 
-## Phase 2 — Interview and site brief
+## Phase 2 — Pick a look
 
-### Demo mode
+Read `references/themes.md`. This is the fun first choice — get to it quickly.
 
-If the user asks for a demo site, or says they don't know what they want yet, **skip the interview**:
-
-- Ask at most one optional question ("What kind of site should the demo be — personal homepage, portfolio, or blog?"). If they don't care, default to a polished personal homepage with a blog.
-- Pick a recommended free theme that fits, fill it with tasteful sample content that is clearly placeholder (no lorem ipsum, no real person's contact details). Mark sample copy so it's easy to replace.
-- Continue straight to building and previewing. Mention in one sentence that the theme, text, and images can all be swapped later.
-
-### Full interview
-
-Ask these conversationally, suggesting sensible defaults. Don't interrogate — 5–7 quick questions is plenty.
-
-1. Site name/title and a one-sentence description.
-2. Type of site (from Phase 1) and what pages they want. Default suggestion: **Home** + **About/Contact** (plus **Posts** if they picked a blog or want a CMS).
-3. Existing content: paste text, file paths for photos/logo, links to include.
-4. Look & feel in a few words (or let them pick a theme in the next phase).
-5. Do they want to write/edit posts themselves later with Obsidian? (optional CMS — explain in one sentence: "You write in a free app called Obsidian, and your site updates automatically.")
-6. Domain: use the free Cloudflare address for now, or buy your own (~$10–12/yr) now or later? If yes, any name ideas.
-
-If the user doesn't care about something, pick a sensible default and say so.
-
-Once the project folder exists (Phase 4), save the brief as `SITE.md` in the project root: title, purpose, pages, content notes, look, domain status, CMS decision (yes/no/undecided), and whether this is a **demo** site. Confirm the summary in chat before building (in demo mode, just state what you're building in one sentence and proceed).
-
-## Phase 3 — Pick a look
-
-Read `references/themes.md`. In demo mode, choose the best-fit theme yourself, say which one you picked and that they can switch later, and go straight to building.
-
-Otherwise, present:
-
-- **3 concrete free options** that fit their site type, each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
-- **"Let me pick for you"** and **"Something custom and minimal"**.
-- Tell them they can also browse more free themes themselves at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link they like.
+- **Demo request:** choose the best-fit theme yourself, tell them which one you picked (and that they can switch later), and skip to Phase 4 — demo mode skips the interview.
+- Otherwise, present:
+  - **3 concrete free options** that fit their site type (if it isn't known yet, ask the Phase 1 question first), each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
+  - **"Let me pick for you"** and **"Something custom and minimal"**.
+  - Tell them they can also browse more free themes themselves at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link they like.
 
 Handling their answer:
 
@@ -101,7 +74,27 @@ Handling their answer:
 - "You pick" → choose the best fit for their site type and say why in one sentence.
 - External theme link/name → vet it with the checklist in `references/themes.md` **before** building: free license, maintained, supports current Astro (v7 as of Dec 2026), builds locally, Markdown posts with frontmatter, no paid services or accounts required, no tracking. If it fails or is paid, say so plainly and offer the closest free alternative.
 
-Record the choice in `SITE.md` when the folder exists.
+Record the choice in `SITE.md` when the folder exists (Phase 4).
+
+## Phase 3 — Interview and site brief
+
+### Demo mode
+
+Skip the interview. Choose a recommended free theme that fits (default: a polished personal homepage with a blog), fill it with tasteful sample content that is clearly placeholder (no lorem ipsum, no real person's contact details), and mark sample copy so it's easy to replace. Mention in one sentence that the theme, text, and images can all be swapped later. Go straight to Phase 4.
+
+### Full interview
+
+With the theme picked, ask only what you still need — 4–5 quick questions, suggesting sensible defaults. Don't interrogate.
+
+1. Site name/title and a one-sentence description.
+2. What pages they want. Default: **Home** + **About/Contact**; include the theme's posts/blog section if it has one, or add **Posts** if they want a blog/CMS.
+3. Existing content: paste text, file paths for photos/logo, links to include. Ask in a few words if they want different colors/fonts from the theme's.
+4. Do they want to write/edit posts themselves later with Obsidian? (optional CMS — explain in one sentence: "You write in a free app called Obsidian, and your site updates automatically.")
+5. Domain: use the free Cloudflare address for now, or buy your own (~$10–12/yr) now or later? If yes, any name ideas.
+
+If the user doesn't care about something, pick a sensible default and say so.
+
+Confirm the summary in chat, then create the project (Phase 4) and save the brief as `SITE.md` in the project root: title, purpose, pages, content notes, theme/look, domain status, CMS decision (yes/no/undecided), and whether this is a **demo** site. In demo mode, just state what you're building in one sentence and proceed.
 
 ## Phase 4 — Create the project
 
@@ -150,7 +143,7 @@ export default defineConfig({
 5. Ensure `.gitignore` contains: `node_modules/`, `dist/`, `.astro/`, `.cloudflare/`, `.DS_Store`, `.env*` (keep `.env.example` if present), `.obsidian/workspace*.json`, `.obsidian/plugins/obsidian-git/data.json`.
 6. Run `npm run build`. Fix any baseline problems before customizing.
 
-Write `SITE.md` now.
+Write `SITE.md` now from the Phase 3 brief (in demo mode: what you built, the theme chosen, and that it's a demo to customize).
 
 ## Phase 5 — Build content and customize
 
@@ -208,7 +201,7 @@ Read `references/domains.md` and `references/deploy.md`. Only proceed if the use
 
 ## Phase 9 — Optional: auto-publish + Obsidian CMS
 
-If the user said yes in Phase 2 (or asks now), read `references/cms-obsidian.md` and follow it end to end. Outcomes:
+If the user said yes in Phase 3 (or asks now), read `references/cms-obsidian.md` and follow it end to end. Outcomes:
 
 - Site is in a GitHub repository (free).
 - Cloudflare Workers Builds is connected and a test push deploys automatically (`npx cf build` + `npx cf deploy --prebuilt`).

@@ -10,8 +10,8 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 - [ ] Pick a model — in OpenCode, type `/models` and choose; if available, we recommend **Muse Ember 1.1** (free, Meta, US)
 - [ ] Add the skill — in OpenCode paste: `Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill` (other agents: copy `skills/make-free-website` into their skills folder)
 - [ ] Type: `Use the make-free-website skill to build me a website: [one sentence about your site]`
-- [ ] Answer the skill's questions (content, pages, look, whether you want a blog/CMS)
-- [ ] Pick a free theme from the skill's suggestions (or browse <https://astro.build/themes/1/?price%5B%5D=free> and paste a link) or ask for a custom design
+- [ ] Pick a free theme from the skill's suggestions with live demos (or browse <https://astro.build/themes/1/?price%5B%5D=free> and paste a link) or ask for a custom design
+- [ ] Answer the skill's questions (content, pages, whether you want a blog/CMS)
 - [ ] If asked: install Node.js 22.18+ from <https://nodejs.org> (the skill helps)
 - [ ] Look at the preview (`http://localhost:4321`) and request changes until you like it
 
