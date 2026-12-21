@@ -30,6 +30,8 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 4. **Start the skill.** In the chat, paste the prompt with a sentence (or two) about the site you want:
    > Use the make-free-website skill to build me a website: [describe your site here]
    
+   Not sure what you want yet? Ask for a demo instead.
+   
    The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), suggests free themes with live demos, and builds your site. You'll preview it in your browser at `localhost`.
 5. **Create a free Cloudflare account when prompted.** The agent runs `npx cf auth login`, which opens your browser. Sign up at <https://dash.cloudflare.com/sign-up> if you don't have an account — the free plan needs no credit card. You sign in yourself; never share passwords or codes in chat.
 6. **Publish.** The agent runs `npx cf deploy` and gives you a live link like `https://your-site.workers.dev`. Open it, check it on your phone, and tell the agent anything you want changed.
