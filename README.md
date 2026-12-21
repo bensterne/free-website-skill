@@ -7,11 +7,11 @@ free Cloudflare web address.
 
 No coding experience needed. You don't need to have used AI before. You'll open a
 coding agent — any AI coding agent that supports skills works, such as Claude Code, Cursor,
-or [OpenCode](https://opencode.ai) — open this folder, and ask it to build your site with the
-**make-free-website** skill included in this repo. It walks you through every step, asks you
-for your content and preferences, and does the technical work. If you don't already pay for a
-coding agent, we recommend OpenCode because of its generous free tier (free models, no account
-needed). The steps below use OpenCode Desktop since it's free and easy to start with.
+or [OpenCode](https://opencode.ai) — add the **make-free-website** skill from this repo,
+and ask it to build your site. It walks you through every step, asks you for your content and
+preferences, and does the technical work. If you don't already pay for a coding agent, we
+recommend OpenCode because of its generous free tier (free models, no account needed). The
+steps below use OpenCode Desktop since it's free and easy to start with.
 
 **The stack:** [Astro](https://astro.build) (website builder) · [Cloudflare Workers free plan](https://workers.cloudflare.com/) (hosting) · [OpenCode free models](https://opencode.ai) (the AI that builds it with you) · optional [Obsidian](https://obsidian.md) (free writing app, used as your simple CMS).
 
@@ -23,10 +23,10 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 
 1. **Open your coding agent.** Use whatever AI coding agent you already have — Claude Code, Cursor, and others that support `SKILL.md` skills all work. Don't pay for one? Install [OpenCode Desktop](https://opencode.ai/desktop): free, works on macOS, Windows, and Linux, and needs no terminal. (The steps below assume OpenCode Desktop — other agents are similar. Prefer the terminal? See [Terminal users](#terminal-users) below.)
 2. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose any model marked **Free** — no account or API key needed. If you're using another agent, just use your usual model.
-3. **Get this repo and open it with your agent.**
-   - Easiest: [download the ZIP](https://github.com/bensterne/make-free-website-skill/archive/refs/heads/main.zip), unzip it, then open the `make-free-website-skill` folder in your agent (in OpenCode: **Open Folder**).
-   - With OpenCode, the skill is already registered for this folder (via `opencode.json`), so nothing else to install. With another agent, copy `skills/make-free-website` into its skills folder (for Claude Code, `~/.claude/skills/` or `.claude/skills/` in the folder; check your agent's docs for others) and open the folder.
-   - To use the skill in *any* folder, see [Install the skill for all projects](#install-the-skill-for-all-projects).
+3. **Add the skill.** In OpenCode, just paste this message:
+   > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
+   
+   OpenCode fetches and installs the `make-free-website` skill for you — nothing to download or clone. Using another agent? Copy `skills/make-free-website` into its skills folder (for Claude Code, `~/.claude/skills/` or `.claude/skills/` in the repo; check your agent's docs for others), or open this repo's folder in the agent. Prefer a manual install? See [Install the skill for all projects](#install-the-skill-for-all-projects).
 4. **Start the skill.** In the chat, paste the prompt with a sentence (or two) about the site you want:
    > Use the make-free-website skill to build me a website: [describe your site here]
    
