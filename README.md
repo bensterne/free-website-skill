@@ -13,12 +13,14 @@ preferences, and does the technical work. If you don't already pay for a coding 
 recommend OpenCode because of its generous free tier (free models, no account needed). The
 steps below use OpenCode Desktop since it's free and easy to start with.
 
-## The stack
+## Tools used to build your website
 
 - [Astro](https://astro.build) — website builder
+- [Node.js](https://nodejs.org) — the engine that runs Astro and builds your site (the skill checks it, and helps you install it if needed)
 - [Cloudflare Workers free plan](https://workers.cloudflare.com/) — hosting
-- [OpenCode free models](https://opencode.ai) — the AI that builds it with you
-- Optional: [Obsidian](https://obsidian.md) — free writing app, used as your simple CMS
+- [OpenCode](https://opencode.ai) free models — the AI that builds it with you (or another AI coding agent if you already use one)
+- [GitHub](https://github.com) — optional: free backup and auto-publishing; only needed for the Obsidian setup
+- [Obsidian](https://obsidian.md) — optional: free writing app, used as your simple CMS
 
 Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
 
