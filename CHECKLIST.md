@@ -4,7 +4,7 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 
 ## Build it
 
-- [ ] Open your coding agent — use one you already have (Claude Code, Cursor, etc.), or install OpenCode Desktop (free) from <https://opencode.ai/desktop>
+- [ ] Open your coding agent — if you do not pay for one, install OpenCode Desktop (open-source, generous free tier) from <https://opencode.ai/desktop>; the skill works with all AI coding agents (Claude Code, Cursor, etc.)
 - [ ] Pick a model (with OpenCode: choose one marked **Free**; no account needed)
 - [ ] Add the skill — in OpenCode paste: `Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill` (other agents: copy `skills/make-free-website` into their skills folder)
 - [ ] Type: `Use the make-free-website skill to build me a website: [one sentence about your site]` — or, if you're not sure yet: `Use the make-free-website skill to make me a demo website — I'll customize it later.`
