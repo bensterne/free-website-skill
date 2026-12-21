@@ -21,7 +21,7 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
-1. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.). The steps below use OpenCode Desktop; prefer the terminal? See [Terminal users](#terminal-users).
+1. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.).
 2. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose any model marked **Free** — no account or API key needed. If you're using another agent, just use your usual model.
 3. **Add the skill.** In OpenCode, just paste this message:
    > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
