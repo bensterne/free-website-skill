@@ -12,20 +12,7 @@ through every step, asks you for your content and preferences, and does the tech
 
 **The stack:** [Astro](https://astro.build) (website builder) · [Cloudflare Workers free plan](https://workers.cloudflare.com/) (hosting) · [OpenCode free models](https://opencode.ai) (the AI that builds it with you) · optional [Obsidian](https://obsidian.md) (free writing app, used as your simple CMS).
 
-> Prices and free limits last checked **December 2026**. They change — the official links
-> are included everywhere so you can confirm.
-
-## What it costs
-
-| Thing | Cost | Notes |
-| --- | --- | --- |
-| Hosting (Cloudflare Workers free plan) | **$0** | Static files are served free and with unlimited requests; no charge for storing assets. No credit card needed. |
-| AI builder (OpenCode) | **$0** | Free models need no account. They have daily limits and the list of free models changes over time. |
-| Writing posts yourself (Obsidian + Git plugin + GitHub) | **$0** | All optional. Obsidian is free, the Git plugin is free and open source, GitHub is free. |
-| HTTPS padlock + fast global CDN | **$0** | Included with Cloudflare. |
-| Web address (domain) | **$0 or ~$10–12/yr** | Use a free `your-site.workers.dev` address, or buy your own domain. This is the only possible cost. |
-
-More detail, including limits: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md).
+Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
 
 ## Your to-do list
 
