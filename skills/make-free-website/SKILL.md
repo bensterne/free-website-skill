@@ -66,6 +66,7 @@ Read `references/themes.md`. This is the fun first choice — get to it quickly.
   - **3 concrete free options** that fit their site type (if it isn't known yet, ask the Phase 1 question first), each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
   - **"Let me pick for you"** and **"Something custom and minimal"**.
   - Tell them they can also browse more free themes themselves at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link they like.
+  - Reassure them: a theme is only a starting point — **colors, fonts, layout, images, and text can all be changed.** Picking one doesn't lock them in.
 
 Handling their answer:
 

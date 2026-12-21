@@ -25,7 +25,7 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 
 ## Free themes you can start from
 
-The first thing the skill does is help you pick a look. Here are free, open-source themes it recommends (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click:
+The first thing the skill does is help you pick a look. Here are free, open-source themes it recommends (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click. Pick one as a starting point, not a final decision: **you can change anything — colors, fonts, layout, images, text, everything.** The skill customizes whatever you choose.
 
 | Theme | Best for | Live demo | Where posts live |
 | --- | --- | --- | --- |
