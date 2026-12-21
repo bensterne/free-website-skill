@@ -53,12 +53,12 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 3. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding).
 4. **Add the skill.** In OpenCode, just paste this message:
    > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
-5. **Start the skill.** In the chat, paste the prompt with a sentence (or two) about the site you want:
-   > Use the make-free-website skill to build me a website: [describe your site here]
+5. **Start the skill. Request the site you really want.** In the chat, describe it — a sentence or two is plenty, and more detail helps. Have a screenshot or a link to a site whose look you love? Attach it and say "make it feel like this" (image understanding needs a model that accepts images; otherwise describe the look in words). Then paste the prompt:
+   > Use the make-free-website skill to build me a website: [describe the site you want]
    
    Not sure what you want yet? Ask for a demo instead.
    
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), shows free themes with live demos, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), shows free themes with live demos, asks a few quick questions, and builds your site around your request. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
 6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Where to buy a domain

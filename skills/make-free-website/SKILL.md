@@ -61,6 +61,8 @@ git --version   # optional; needed only for GitHub steps later
 
 Read `references/themes.md`. This is the fun first choice — get to it quickly.
 
+**The site the user asked for is the goal; a theme is just a starting point to get there.** If their prompt already describes the site they want, or they bring a screenshot/link reference or specific ideas, honor those first and pick/adapt a theme around them — don't steer them toward a generic default or a theme that ignores what they asked for.
+
 - **Demo request:** choose the best-fit theme yourself, tell them which one you picked (and that they can switch later), and skip to Phase 4 — demo mode skips the interview.
 - Otherwise, present:
   - **3 concrete free options** that fit their site type (if it isn't known yet, ask the Phase 1 question first), each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
