@@ -4,7 +4,9 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 
 ## Build it
 
+- [ ] Make an empty folder for your website somewhere easy to find — this is where the site's files will live (and the folder you'll reopen later to make changes)
 - [ ] Open your coding agent — if you do not pay for one, install OpenCode Desktop (open-source, generous free tier) from <https://opencode.ai/desktop>; the skill works with all AI coding agents (Claude Code, Cursor, etc.)
+- [ ] Open the website folder in your agent (in OpenCode: **Open Folder**)
 - [ ] Pick a model — in OpenCode, type `/models` and choose; if available, we recommend **Muse Ember 1.1** (free, Meta, US)
 - [ ] Add the skill — in OpenCode paste: `Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill` (other agents: copy `skills/make-free-website` into their skills folder)
 - [ ] Type: `Use the make-free-website skill to build me a website: [one sentence about your site]`

@@ -57,6 +57,7 @@ git --version   # optional; needed only for GitHub steps later
 
 - If Node is missing or too old, walk the user through installing the current LTS from <https://nodejs.org> (macOS Homebrew `brew install node` only if Homebrew is already present; Windows: official installer; Linux: official or distro packages). After install, have them fully quit and reopen OpenCode if the terminal can't see the new version.
 - Don't fix things the user didn't ask about. Git can wait until Phase 9.
+- Project folder: run `pwd` and `ls -A`. If you're in an empty folder the user created for the site (or one with only files they added for it), that's the project folder — build in it directly. If you're in their home directory, Downloads, Desktop, or an unrelated project, create `~/sites/<site-slug>` in Phase 4 and tell the user the path. Never overwrite a non-empty folder or build inside this skill's repo.
 
 ## Phase 2 — Interview and site brief
 
@@ -104,22 +105,23 @@ Record the choice in `SITE.md` when the folder exists.
 
 ## Phase 4 — Create the project
 
-Pick the location: default `~/sites/<site-slug>` where `<site-slug>` is lowercase words with hyphens. Don't put the project inside this skill's repo, and never overwrite an existing non-empty folder.
+Pick the location: if the session is open in an empty folder the user made for the site (checked in Phase 1), use that folder. Otherwise use `~/sites/<site-slug>` where `<site-slug>` is lowercase words with hyphens, and tell the user the path. Don't put the project inside this skill's repo, and never overwrite an existing non-empty folder. Below, `$SITE` means the chosen folder.
 
 **With a theme** (from `references/themes.md`):
 
 ```bash
-mkdir -p ~/sites
-npx degit <owner>/<repo> ~/sites/<slug>
+mkdir -p "$SITE"
+npx degit <owner>/<repo> "$SITE"
 ```
 
-- If `degit` fails, fall back to downloading the repo archive (or `git clone --depth 1 <url>`, then delete `.git`).
+- If `degit` fails because the folder already exists with the user's own files, stop and ask; if it's only an empty folder or `.DS_Store`, use it. Fall back to downloading the repo archive (or `git clone --depth 1 <url>`, then delete `.git`).
 - Keep the theme's `LICENSE` file. Read its `README.md` and config file before changing anything.
 
 **Custom minimal**:
 
 ```bash
-npm create astro@latest ~/sites/<slug> -- --template minimal --no-install --no-git --yes
+mkdir -p "$SITE" && cd "$SITE"
+npm create astro@latest . -- --template minimal --no-install --no-git --yes
 ```
 
 (If the flags differ, check `npm create astro@latest -- --help`.)

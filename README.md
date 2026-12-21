@@ -21,24 +21,23 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
-1. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.).
-2. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding).
-3. **Add the skill.** In OpenCode, just paste this message:
+1. **Make a folder for your website.** Create an empty folder somewhere easy to find — for example `Documents/my-website`. This is where your site's files will live, and the folder you'll reopen later to make changes. Leave it empty for now; the skill fills it in.
+2. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.). Open the website folder from step 1 in your agent (in OpenCode: **Open Folder**).
+3. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding).
+4. **Add the skill.** In OpenCode, just paste this message:
    > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
-   
-   Prefer a manual install? See [Install the skill for all projects](#install-the-skill-for-all-projects).
-4. **Start the skill.** In the chat, paste the prompt with a sentence (or two) about the site you want:
+5. **Start the skill.** In the chat, paste the prompt with a sentence (or two) about the site you want:
    > Use the make-free-website skill to build me a website: [describe your site here]
    
    Not sure what you want yet? Ask for a demo instead.
    
    The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), suggests free themes with live demos, and builds your site. You'll preview it in your browser at `localhost`.
-5. **Create a free Cloudflare account when prompted.** The agent runs `npx cf auth login`, which opens your browser. Sign up at <https://dash.cloudflare.com/sign-up> if you don't have an account — the free plan needs no credit card. You sign in yourself; never share passwords or codes in chat.
-6. **Publish.** The agent runs `npx cf deploy` and gives you a live link like `https://your-site.workers.dev`. Open it, check it on your phone, and tell the agent anything you want changed.
-7. **Optional — get your own web address (domain).** Buy one from [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (at cost) or [Porkbun](https://porkbun.com), then have the skill connect it. This is the only paid step. See [Where to buy a domain](#where-to-buy-a-domain).
-8. **Optional — write posts yourself later with Obsidian.** The skill can put your site on GitHub, turn on automatic publishing, and walk you through setting up Obsidian as a free CMS. See [Editing your site with Obsidian](#editing-your-site-with-obsidian-free-cms).
-9. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
-10. **Keep your domain.** Domains renew automatically each year (about $10–12/yr for a `.com`). Put a reminder in your calendar. If you only use the free `workers.dev` address, there's nothing to renew.
+6. **Create a free Cloudflare account when prompted.** The agent runs `npx cf auth login`, which opens your browser. Sign up at <https://dash.cloudflare.com/sign-up> if you don't have an account — the free plan needs no credit card. You sign in yourself; never share passwords or codes in chat.
+7. **Publish.** The agent runs `npx cf deploy` and gives you a live link like `https://your-site.workers.dev`. Open it, check it on your phone, and tell the agent anything you want changed.
+8. **Optional — get your own web address (domain).** Buy one from [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (at cost) or [Porkbun](https://porkbun.com), then have the skill connect it. This is the only paid step. See [Where to buy a domain](#where-to-buy-a-domain).
+9. **Optional — write posts yourself later with Obsidian.** The skill can put your site on GitHub, turn on automatic publishing, and walk you through setting up Obsidian as a free CMS. See [Editing your site with Obsidian](#editing-your-site-with-obsidian-free-cms).
+10. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
+11. **Keep your domain.** Domains renew automatically each year (about $10–12/yr for a `.com`). Put a reminder in your calendar. If you only use the free `workers.dev` address, there's nothing to renew.
 
 ### Terminal users
 
@@ -47,25 +46,13 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 curl -fsSL https://opencode.ai/v2/install | bash
 # or: brew install anomalyco/tap/opencode-v2
 
-# Get this repo and start OpenCode inside it
-git clone https://github.com/bensterne/make-free-website-skill.git
-cd make-free-website-skill
+# Make a folder for your site and start OpenCode in it
+mkdir -p ~/my-website
+cd ~/my-website
 opencode
 ```
 
-Then pick a free model with `/models` and type a prompt from step 4.
-
-### Install the skill for all projects
-
-So the skill works no matter which folder you open in OpenCode, copy it to your OpenCode skills folder:
-
-```bash
-git clone https://github.com/bensterne/make-free-website-skill.git ~/make-free-website-skill
-mkdir -p ~/.config/opencode/skills
-cp -R ~/make-free-website-skill/skills/make-free-website ~/.config/opencode/skills/
-```
-
-Other AI coding agents that read `SKILL.md` files (for example Claude Code) can use the same folder copied into `~/.claude/skills/` or `.agents/skills/`.
+Then pick a free model with `/models`, add the skill from step 4, and paste a prompt from step 5.
 
 ## Free themes you can start from
 
