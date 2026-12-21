@@ -67,6 +67,7 @@ Read `references/themes.md`. This is the fun first choice — get to it quickly.
   - **"Let me pick for you"** and **"Something custom and minimal"**.
   - Tell them they can also browse more free themes themselves at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link they like.
   - Reassure them: a theme is only a starting point — **colors, fonts, layout, images, and text can all be changed.** Picking one doesn't lock them in.
+- Offer: if they have a site design or inspiration screenshot they love, they can paste it in — it will be used as style guidance (see below).
 
 Handling their answer:
 
@@ -74,6 +75,11 @@ Handling their answer:
 - Custom chosen → build a clean minimal design with Astro only (no theme).
 - "You pick" → choose the best fit for their site type and say why in one sentence.
 - External theme link/name → vet it with the checklist in `references/themes.md` **before** building: free license, maintained, supports current Astro (v7 as of Dec 2026), builds locally, Markdown posts with frontmatter, no paid services or accounts required, no tracking. If it fails or is paid, say so plainly and offer the closest free alternative.
+- Inspiration screenshot or reference site → treat it as **style guidance, not a template to clone**:
+  1. If the current model can't read images, say so and ask for a short description of the look (or suggest switching to a vision-capable model) — never pretend to have seen an image.
+  2. Pull out what matters: color palette, fonts/type feel, spacing and density, photo style, and the layout structure (hero, nav, cards, sections). Use the screenshot itself only as reference — never ship it as a site asset.
+  3. Pick the free theme closest to it (or custom minimal if the layout is simple), then adapt CSS tokens, fonts, spacing, and section order toward the reference during Phase 5.
+  4. Don't copy another site's branding, logo, photos, text, or code. Say plainly: "I'll get you a close match in style, not an exact pixel copy." Keep the demo choice recorded in `SITE.md` (e.g. "Astro Paper, styled after user's reference image").
 
 Record the choice in `SITE.md` when the folder exists (Phase 4).
 

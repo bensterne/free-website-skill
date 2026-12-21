@@ -73,6 +73,16 @@ grep -rniE "analytics|googletagmanager|plausible|formspree|netlify|vercel|affili
 5. `npm install` and `npm run build`; make sure it passes before customizing content.
 6. When posts/CMS are wanted, align the post template with the theme's actual frontmatter schema (`references/cms-obsidian.md`).
 
+## Inspiration screenshots or reference sites
+
+Users can share an image or link of a look they love. Treat it as style guidance, not a design to clone:
+
+- **If the model can't read images**, say so and ask for a short description (colors, mood, layout); offer a vision-capable model if they want you to look at the screenshot. Never claim to have seen it.
+- **Extract the transferable parts:** color palette (pick actual hex values), fonts/typography feel, spacing/density, imagery style, and layout structure (hero, navbar, cards, footer, section order).
+- **Match to a free starting point:** pick the vetted theme whose structure is closest, or go custom minimal if the reference is simple or doesn't fit any theme. Trying to force a complex custom layout into an unsuitable theme causes brittle overrides — prefer a theme that's already close.
+- **Adapt, don't clone:** change the theme's color tokens, fonts, spacing, and section order in Phase 5. Don't copy the reference's logo, brand name, photos, copy, or code. The user's own content and license-free images stay.
+- **Set expectations once:** "close match in style, not an exact pixel copy" — and re-check mobile and accessibility after restyling (contrast especially, since borrowed palettes can be low-contrast).
+
 ## Custom minimal design (no theme)
 
 When the user wants something simple or no theme fits:

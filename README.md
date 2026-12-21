@@ -42,6 +42,8 @@ Prefer to browse yourself? These directories list lots of free Astro themes:
 
 Found one you like? Paste the link into OpenCode. The skill checks it first: free license, still maintained, works with the current Astro version, and has Markdown posts (so Obsidian works later). Some listings in directories are paid or only free in name — the skill will tell you if your pick won't work and suggest a free alternative. More detail: [skills/make-free-website/references/themes.md](skills/make-free-website/references/themes.md).
 
+Have a site whose look you love? Paste a screenshot or link into OpenCode and tell it "make it feel like this." The skill uses it as **inspiration** — colors, fonts, spacing, photo style, layout — while still starting from a free theme (or a custom build) and adapting it. Expect a close match in style, not a pixel-perfect clone, and it won't copy another site's branding, logo, images, or text. (Image understanding needs a model that accepts images; if yours doesn't, describe the look in a sentence instead.)
+
 ## Your to-do list
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
