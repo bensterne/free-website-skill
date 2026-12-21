@@ -22,9 +22,7 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
 1. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.).
-2. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding). If it's not offered in your region, **Nemotron 3.5 Lightning** (NVIDIA, US) is a good fallback — or pick any model marked **Free**; no account or API key is needed. If you're using another agent, just use your usual model.
-
-   Other free options, if you're curious: **DeepSeek V4.1 Flash 1214** is the strongest coder but is made in China. **SubQ Savant 1.4** (US) is capable but slow. **Big Pickle**, **Iceman**, and **Flint 1.1** are stealth models whose maker isn't disclosed. **MiMo-V2.6-Flash** (Xiaomi) and **Hy4 flash** (Tencent) are Chinese. **Nemotron 3.5 Super VL** is NVIDIA's vision model — weaker at coding agents. Free models rotate, so names can change.
+2. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding).
 3. **Add the skill.** In OpenCode, just paste this message:
    > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
    
