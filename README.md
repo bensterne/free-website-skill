@@ -5,13 +5,7 @@ for hosting, software, or AI. The only thing that might cost money is a web addr
 (a domain name, usually about $10–12 a year). You can even start without one, using a
 free Cloudflare web address.
 
-No coding experience needed. You don't need to have used AI before. You'll open a
-coding agent — any AI coding agent that supports skills works, such as Claude Code, Cursor,
-or [OpenCode](https://opencode.ai) — add the **make-free-website** skill from this repo,
-and ask it to build your site. It walks you through every step, asks you for your content and
-preferences, and does the technical work. If you don't already pay for a coding agent, we
-recommend OpenCode because of its generous free tier (free models, no account needed). The
-steps below use OpenCode Desktop since it's free and easy to start with.
+No coding experience needed. You don't need to have used AI before. This pages walks you through every step, asks you for your content and preferences, and does the technical work.
 
 ## Tools used to build your website
 
