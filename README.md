@@ -25,7 +25,7 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 
 ## Free themes you can start from
 
-The first thing the skill does is help you pick a look. Here are free, open-source themes it recommends (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click. Pick one as a starting point, not a final decision: **you can change anything — colors, fonts, layout, images, text, everything.** The skill customizes whatever you choose.
+The skill can pick a theme for you in the background — from your description, a screenshot, or a link to a site you like — and tell you which free theme it chose. Want to choose yourself? Here are free, open-source themes it recommends (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click. Either way, **you can change anything — colors, fonts, layout, images, text, everything.**
 
 | Theme | Best for | Live demo | Where posts live |
 | --- | --- | --- | --- |
@@ -42,23 +42,23 @@ Prefer to browse yourself? These directories list lots of free Astro themes:
 
 Found one you like? Paste the link into OpenCode. The skill checks it first: free license, still maintained, works with the current Astro version, and has Markdown posts (so Obsidian works later). Some listings in directories are paid or only free in name — the skill will tell you if your pick won't work and suggest a free alternative. More detail: [skills/make-free-website/references/themes.md](skills/make-free-website/references/themes.md).
 
-Have a site whose look you love? Paste a screenshot or link into OpenCode and tell it "make it feel like this." The skill uses it as **inspiration** — colors, fonts, spacing, photo style, layout — while still starting from a free theme (or a custom build) and adapting it. Expect a close match in style, not a pixel-perfect clone, and it won't copy another site's branding, logo, images, or text. (Image understanding needs a model that accepts images; if yours doesn't, describe the look in a sentence instead.)
+Have a site whose look you love? Drop a screenshot of it into your website folder, attach it in chat, or paste a link and say "make it feel like this." The skill uses it as **inspiration** — colors, fonts, spacing, photo style, layout — while still starting from a free theme (or a custom build) and adapting it. Expect a close match in style, not a pixel-perfect clone, and it won't copy another site's branding, logo, images, or text. (Image understanding needs a model that accepts images; if yours doesn't, describe the look in a sentence instead.)
 
 ## Your to-do list
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
-1. **Make a folder for your website.** Create an empty folder somewhere easy to find — for example `Documents/my-website`. This is where your site's files will live, and the folder you'll reopen later to make changes. Leave it empty for now; the skill fills it in.
+1. **Make a folder for your website.** Create an empty folder somewhere easy to find — for example `Documents/my-website`. This is where your site's files will live, and the folder you'll reopen later to make changes. You can leave it empty (the skill fills it in) — or drop in your logo, photos, text, or a screenshot of a site design you like; the skill will look at what's in the folder.
 2. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.). Open the website folder from step 1 in your agent (in OpenCode: **Open Folder**).
 3. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding).
 4. **Add the skill.** In OpenCode, just paste this message:
    > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
-5. **Start the skill. Request the site you really want.** In the chat, describe it — a sentence or two is plenty, and more detail helps. Have a screenshot or a link to a site whose look you love? Attach it and say "make it feel like this" (image understanding needs a model that accepts images; otherwise describe the look in words). Then paste the prompt:
+5. **Start the skill. Request the site you really want.** In the chat, describe it — a sentence or two is plenty, and more detail helps. Have a screenshot or a link to a site whose look you love? Put the screenshot in your folder from step 1, attach it in chat, or paste the link, and say "make it feel like this" (image understanding needs a model that accepts images; otherwise describe the look in words). Then paste the prompt:
    > Use the make-free-website skill to build me a website: [describe the site you want]
    
    Not sure what you want yet? Ask for a demo instead.
    
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), shows free themes with live demos, asks a few quick questions, and builds your site around your request. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), picks a free theme that fits (or lets you choose from live demos), asks a few quick questions, and builds your site around your request. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
 6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Where to buy a domain

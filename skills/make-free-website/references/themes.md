@@ -75,9 +75,11 @@ grep -rniE "analytics|googletagmanager|plausible|formspree|netlify|vercel|affili
 
 ## Inspiration screenshots or reference sites
 
-Users can share an image or link of a look they love. Treat it as style guidance, not a design to clone:
+Users can share an image or link of a look they love — attached in chat, placed in their website folder before starting (e.g. `inspiration.png`), or as a link to a site. Treat it as style guidance, not a design to clone:
 
 - **If the model can't read images**, say so and ask for a short description (colors, mood, layout); offer a vision-capable model if they want you to look at the screenshot. Never claim to have seen it.
+- **For a link**, try fetching the page (and its CSS) to read colors, fonts, and layout. Many modern sites render with JavaScript and may look empty to a fetch — if so, ask for a screenshot or a plain description instead of guessing. Don't bypass logins, paywalls, or bot protection.
+- **For a file in the folder**, check whether it's a design reference or content to use (logo, photo); ask if unclear.
 - **Extract the transferable parts:** color palette (pick actual hex values), fonts/typography feel, spacing/density, imagery style, and layout structure (hero, navbar, cards, footer, section order).
 - **Match to a free starting point:** pick the vetted theme whose structure is closest, or go custom minimal if the reference is simple or doesn't fit any theme. Trying to force a complex custom layout into an unsuitable theme causes brittle overrides — prefer a theme that's already close.
 - **Adapt, don't clone:** change the theme's color tokens, fonts, spacing, and section order in Phase 5. Don't copy the reference's logo, brand name, photos, copy, or code. The user's own content and license-free images stay.

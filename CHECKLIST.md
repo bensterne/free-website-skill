@@ -4,13 +4,13 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 
 ## Build it
 
-- [ ] Make an empty folder for your website somewhere easy to find — this is where the site's files will live (and the folder you'll reopen later to make changes)
+- [ ] Make a folder for your website somewhere easy to find — this is where the site's files will live (and the folder you'll reopen later to make changes). You can leave it empty, or drop in a logo, photos, or a screenshot of a design you like
 - [ ] Open your coding agent — if you do not pay for one, install OpenCode Desktop (open-source, generous free tier) from <https://opencode.ai/desktop>; the skill works with all AI coding agents (Claude Code, Cursor, etc.)
 - [ ] Open the website folder in your agent (in OpenCode: **Open Folder**)
 - [ ] Pick a model — in OpenCode, type `/models` and choose; if available, we recommend **Muse Ember 1.1** (free, Meta, US)
 - [ ] Add the skill — in OpenCode paste: `Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill` (other agents: copy `skills/make-free-website` into their skills folder)
-- [ ] Type: `Use the make-free-website skill to build me a website: [describe the site you really want]` — include details, or attach a screenshot/link of a look you love and say "make it feel like this" (or ask for a demo instead)
-- [ ] Pick a free theme from the skill's suggestions with live demos (or browse <https://astro.build/themes/1/?price%5B%5D=free> and paste a link) or ask for a custom design — remember a theme is just a starting point; colors, fonts, layout, images, and text can all be changed
+- [ ] Type: `Use the make-free-website skill to build me a website: [describe the site you really want]` — include details, or share a screenshot (in the folder or in chat) or a link to a site you love and say "make it feel like this" (or ask for a demo instead)
+- [ ] The skill picks a free theme that fits — or, if you want to choose, picks from its suggestions with live demos (you can also browse <https://astro.build/themes/1/?price%5B%5D=free> and paste a link) or builds a custom design. A theme is just a starting point; colors, fonts, layout, images, and text can all be changed
 - [ ] Answer the skill's questions (content, pages, whether you want a blog/CMS)
 - [ ] If asked: install Node.js 22.18+ from <https://nodejs.org> (the skill helps)
 - [ ] Look at the preview (`http://localhost:4321`) and request changes until you like it

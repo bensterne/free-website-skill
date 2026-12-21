@@ -55,21 +55,27 @@ git --version   # optional; needed only for GitHub steps later
 
 - If Node is missing or too old, walk the user through installing the current LTS from <https://nodejs.org> (macOS Homebrew `brew install node` only if Homebrew is already present; Windows: official installer; Linux: official or distro packages). After install, have them fully quit and reopen OpenCode if the terminal can't see the new version.
 - Don't fix things the user didn't ask about. Git can wait until Phase 9.
-- Project folder: run `pwd` and `ls -A`. If you're in an empty folder the user created for the site (or one with only files they added for it), that's the project folder — build in it directly. If you're in their home directory, Downloads, Desktop, or an unrelated project, create `~/sites/<site-slug>` in Phase 4 and tell the user the path. Never overwrite a non-empty folder or build inside this skill's repo.
+- Project folder: run `pwd` and `ls -A`, and note any files the user placed there (logo, photos, text, or a design screenshot). Ask only if it's unclear from the name whether an image is site content or a design reference. If you're in an empty folder the user created for the site (or one with only files they added for it), that's the project folder — build in it directly. If you're in their home directory, Downloads, Desktop, or an unrelated project, create `~/sites/<site-slug>` in Phase 4 and tell the user the path. Never overwrite a non-empty folder or build inside this skill's repo.
 
 ## Phase 2 — Pick a look
 
 Read `references/themes.md`. This is the fun first choice — get to it quickly.
 
-**The site the user asked for is the goal; a theme is just a starting point to get there.** If their prompt already describes the site they want, or they bring a screenshot/link reference or specific ideas, honor those first and pick/adapt a theme around them — don't steer them toward a generic default or a theme that ignores what they asked for.
+**The site the user asked for is the goal; a theme is just a starting point to get there.** Honor their description, files in the folder, and any reference (screenshot, image in the folder, or link to a site they like) first.
 
-- **Demo request:** choose the best-fit theme yourself, tell them which one you picked (and that they can switch later), and skip to Phase 4 — demo mode skips the interview.
-- Otherwise, present:
-  - **3 concrete free options** that fit their site type (if it isn't known yet, ask the Phase 1 question first), each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
-  - **"Let me pick for you"** and **"Something custom and minimal"**.
-  - Tell them they can also browse more free themes themselves at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link they like.
-  - Reassure them: a theme is only a starting point — **colors, fonts, layout, images, and text can all be changed.** Picking one doesn't lock them in.
-- Offer: if they have a site design or inspiration screenshot they love, they can paste it in — it will be used as style guidance (see below).
+**Default: handle the theme in the background.** Pick the best-fit free theme yourself from their description, site type, folder files, and any reference — or custom minimal if that fits better. Then tell them in one sentence which one you chose, and that colors, fonts, layout, images, and text can all be changed. Don't make them choose unless they want to.
+
+This covers:
+- Their prompt already describes the site they want (site type, style, or a look/reference).
+- They asked for a demo, or said they don't care what it looks like.
+- If their prompt gives you too little to choose from (no site type, no reference, no style words), ask the Phase 1 question first; if they still don't mind, just pick.
+
+**If they ask to see options or seem unsure**, show the menu instead:
+
+- **3 concrete free options** that fit their site type, each with: one line on "best for", a live demo URL they can click, and "free & open source (MIT)".
+- **"Let me pick for you"** and **"Something custom and minimal"**.
+- Tell them they can also browse more free themes themselves at <https://astro.build/themes/1/?price%5B%5D=free> (or the other directories in `references/themes.md`) and paste a link they like.
+- Reassure them: a theme is only a starting point — **colors, fonts, layout, images, and text can all be changed.** Picking one doesn't lock them in.
 
 Handling their answer:
 
@@ -77,11 +83,11 @@ Handling their answer:
 - Custom chosen → build a clean minimal design with Astro only (no theme).
 - "You pick" → choose the best fit for their site type and say why in one sentence.
 - External theme link/name → vet it with the checklist in `references/themes.md` **before** building: free license, maintained, supports current Astro (v7 as of Dec 2026), builds locally, Markdown posts with frontmatter, no paid services or accounts required, no tracking. If it fails or is paid, say so plainly and offer the closest free alternative.
-- Inspiration screenshot or reference site → treat it as **style guidance, not a template to clone**:
-  1. If the current model can't read images, say so and ask for a short description of the look (or suggest switching to a vision-capable model) — never pretend to have seen an image.
-  2. Pull out what matters: color palette, fonts/type feel, spacing and density, photo style, and the layout structure (hero, nav, cards, sections). Use the screenshot itself only as reference — never ship it as a site asset.
+- Inspiration image or reference site (attached in chat, in the project folder, or a link) → treat it as **style guidance, not a template to clone**:
+  1. Images: if the current model can't read images, say so and ask for a short description of the look (or suggest switching to a vision-capable model) — never pretend to have seen an image. A link: try fetching the page (and its CSS) to read colors, fonts, and layout; if it can't be fetched or is mostly JavaScript, ask for a screenshot or a plain description.
+  2. Pull out what matters: color palette, fonts/type feel, spacing and density, photo style, and the layout structure (hero, nav, cards, sections). Use the reference only as guidance — never ship the screenshot or the other site's assets.
   3. Pick the free theme closest to it (or custom minimal if the layout is simple), then adapt CSS tokens, fonts, spacing, and section order toward the reference during Phase 5.
-  4. Don't copy another site's branding, logo, photos, text, or code. Say plainly: "I'll get you a close match in style, not an exact pixel copy." Keep the demo choice recorded in `SITE.md` (e.g. "Astro Paper, styled after user's reference image").
+  4. Don't copy another site's branding, logo, photos, text, or code. Say plainly: "I'll get you a close match in style, not an exact pixel copy." Record the choice in `SITE.md` (e.g. "Astro Paper, styled after user's reference image").
 
 Record the choice in `SITE.md` when the folder exists (Phase 4).
 
@@ -107,16 +113,21 @@ Confirm the summary in chat, then create the project (Phase 4) and save the brie
 
 ## Phase 4 — Create the project
 
-Pick the location: if the session is open in an empty folder the user made for the site (checked in Phase 1), use that folder. Otherwise use `~/sites/<site-slug>` where `<site-slug>` is lowercase words with hyphens, and tell the user the path. Don't put the project inside this skill's repo, and never overwrite an existing non-empty folder. Below, `$SITE` means the chosen folder.
+Pick the location: if the session is open in a folder the user made for the site (checked in Phase 1) — even if they dropped a logo, photos, text, or a screenshot in it — use that folder. Otherwise use `~/sites/<site-slug>` where `<site-slug>` is lowercase words with hyphens, and tell the user the path. Don't put the project inside this skill's repo. Never delete or overwrite the user's own files; if a file name would collide, ask. Below, `$SITE` means the chosen folder.
 
 **With a theme** (from `references/themes.md`):
 
 ```bash
 mkdir -p "$SITE"
-npx degit <owner>/<repo> "$SITE"
+# If $SITE already holds the user's own files, scaffold in a temp folder and copy the theme in
+TMP="$(mktemp -d)"
+npx degit <owner>/<repo> "$TMP/site"
+cp -a "$TMP/site/." "$SITE/"
+rm -rf "$TMP"
 ```
 
-- If `degit` fails because the folder already exists with the user's own files, stop and ask; if it's only an empty folder or `.DS_Store`, use it. Fall back to downloading the repo archive (or `git clone --depth 1 <url>`, then delete `.git`).
+- For an empty `$SITE` you can simply run `npx degit <owner>/<repo> "$SITE"` instead.
+- Fall back to downloading the repo archive (or `git clone --depth 1 <url>`, then delete `.git`) if `degit` fails.
 - Keep the theme's `LICENSE` file. Read its `README.md` and config file before changing anything.
 
 **Custom minimal**:
@@ -126,7 +137,7 @@ mkdir -p "$SITE" && cd "$SITE"
 npm create astro@latest . -- --template minimal --no-install --no-git --yes
 ```
 
-(If the flags differ, check `npm create astro@latest -- --help`.)
+(If the flags differ, check `npm create astro@latest -- --help`. If Astro refuses because the folder already has the user's files, scaffold with `npm create astro@latest "$TMP/site" ...` and copy it in the same way as above.)
 
 Then for either path:
 
@@ -158,7 +169,7 @@ Write `SITE.md` now from the Phase 3 brief (in demo mode: what you built, the th
 
 Work in small iterations and show progress.
 
-1. Replace all demo content: site title/tagline, author/owner name, navigation, contact/social links (real ones from the user, or remove them — never leave the theme author's demo links), footer, favicon, logo, colors/fonts. Remove demo posts and images the user doesn't want.
+1. Replace all demo content: site title/tagline, author/owner name, navigation, contact/social links (real ones from the user, or remove them — never leave the theme author's demo links), footer, favicon, logo, colors/fonts. Remove demo posts and images the user doesn't want. Use the files the user placed in the project folder (copy photos/logo into the right asset folders; keep design-reference images out of the published site).
 2. Add the pages from the brief. Default to Home + About/Contact; add Posts if the theme has a blog or the user wants a CMS.
 3. Quality basics:
    - Unique page `<title>` and meta description; Open Graph defaults; canonical URL driven by `site` in the Astro config.
