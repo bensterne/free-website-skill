@@ -99,7 +99,7 @@ Safety notes: the agent never needs your passwords, login codes, or card details
 
 **Do I need to know how to code?** No. The agent runs the commands and edits the files; you describe what you want and review the result.
 
-**Do I need a terminal?** No. OpenCode Desktop and its built-in browser flow are enough. Terminal instructions are here for people who prefer them.
+**Do I need a terminal?** No. OpenCode Desktop and its built-in browser flow are enough.
 
 **Do I need GitHub?** Only for automatic publishing and the Obsidian CMS. Without GitHub you can still edit by asking OpenCode and running the deploy command.
 
