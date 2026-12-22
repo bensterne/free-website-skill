@@ -29,9 +29,9 @@ Sources: <https://developers.cloudflare.com/workers/static-assets/billing-and-li
 
 | Model | Maker | Notes for this workflow |
 | --- | --- | --- |
-| **Muse Ember 1.1** | Meta (US) | **Recommended default for this workflow.** Strong coding/agent scores; only offered in some regions; data retained 30 days, not used for training. |
-| **Nemotron 3.5 Lightning** | NVIDIA (US) | **Fallback if Muse isn't listed.** Fast small model; fine for simple sites, less reliable on long multi-step coding; NVIDIA trial endpoint logs requests (don't send confidential data). |
-| DeepSeek V4.1 Flash 1214 | DeepSeek (CN) | Strongest coding scores among the free models; zero retention, not used for training. |
+| **DeepSeek V4.1 Flash 1214** | DeepSeek (CN) | **Recommended default.** Strongest coding scores among the free models; zero retention, not used for training. |
+| **Muse Ember 1.1** | Meta (US) | **US-made alternative.** Strong coding/agent scores; only offered in some regions; data retained 30 days, not used for training. |
+| **Nemotron 3.5 Lightning** | NVIDIA (US) | **Fallback if neither is listed.** Fast small model; fine for simple sites, less reliable on long multi-step coding; NVIDIA trial endpoint logs requests (don't send confidential data). |
 | SubQ Savant 1.4 | Subquadratic (US) | Capable coder; slow; has its own daily request limit; requests retained and may be reviewed for misuse. |
 | Nemotron 3.5 Super VL | NVIDIA (US) | Vision-focused model; weak on agentic coding tests; trial endpoint logs requests. |
 | MiMo-V2.6-Flash | Xiaomi (CN) | Mid-tier coding; not listed in OpenCode's retention exceptions (standard zero-retention applies). |
