@@ -29,7 +29,7 @@ export default defineConfig({
 
 - `package.json` must have `"type": "module"`.
 - Omit `entrypoint` — this is an assets-only Worker (no server code). `cf` detects Astro and runs the Astro build itself; there is no `assets.directory` field in `cloudflare.config.ts`.
-- Do not also create `wrangler.jsonc`/`wrangler.toml` for a new project. If a theme or old tutorial left a Wrangler config, pick one tool: either run `cf migrate` per Cloudflare docs or stay on Wrangler — never mix them in one project.
+- Do not also create `wrangler.jsonc`/`wrangler.toml` for a new project. If an older tutorial or a copied project left a Wrangler config, pick one tool: either run `cf migrate` per Cloudflare docs or stay on Wrangler — never mix them in one project.
 - `.gitignore` should include `.cloudflare/`, `dist/`, `.astro/`, `node_modules/`.
 
 Useful commands (all via `npx` so nothing needs a global install):
@@ -60,7 +60,7 @@ Useful commands (all via `npx` so nothing needs a global install):
    ```
    This builds the project, uploads a new Worker version, and deploys it. The first run creates the Worker and returns its `workers.dev` URL. Capture the URL from the output (or from the dashboard under **Workers & Pages**).
 3. Verify: open the URL in the browser and fetch it from the shell. Check `/`, a couple of pages, an image, and the 404 page. Ask the user to check on their phone.
-4. Save the URL in `SITE.md`, set `site` in the Astro config (`astro.config.mjs`/`.ts` or theme-specific config), then rebuild/redeploy so canonical URLs and social cards are correct.
+4. Save the URL in `SITE.md`, set `site` in the Astro config (`astro.config.mjs`/`.ts`), then rebuild/redeploy so canonical URLs and social cards are correct.
 5. Free plan only — there is no billing to set up.
 
 ## Custom domain

@@ -64,7 +64,6 @@ See `domains.md` for renewals and first-year-bargain warnings. Always confirm pr
 ## Other free things this setup uses
 
 - **Astro** — open source (MIT).
-- **Free themes** — the recommended ones are MIT-licensed (keep their license file).
 - **HTTPS certificates** — automatic and free through Cloudflare.
 - **DNSSEC / DNS / CDN protection** — included with Cloudflare's free DNS.
 - **Cloudflare Web Analytics** — free, privacy-first page analytics can be added with a small script if the user asks (verify current setup steps before adding).
@@ -80,5 +79,5 @@ See `domains.md` for renewals and first-year-bargain warnings. Always confirm pr
 ## Maintenance note for contributors
 
 Prices, free-model lineups, and Cloudflare plan limits change often. When updating, re-check the
-official links above and change the "checked" date in this file, `README.md`, `domains.md`, and
-`themes.md` as appropriate.
+official links above and change the "checked" date in this file, `README.md`, and `domains.md`
+as appropriate.

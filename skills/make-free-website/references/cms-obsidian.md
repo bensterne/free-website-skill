@@ -23,47 +23,57 @@ Use this guide when the user wants to write/edit posts themselves. It has two pa
 
 ### 1. Prepare the content folder
 
-Find the theme's real posts setup — don't assume paths. Read the theme's `src/content.config.ts`
-(or `content.config.ts`), its config files, and its README.
+The site is built from scratch by the skill, so define a simple, standard posts collection and every site works the same way.
 
-| Theme | Posts folder | Typical frontmatter | Draft filtering |
-| --- | --- | --- | --- |
-| Astro Paper | `src/content/posts/` | `title`, `description`, `pubDatetime`, optional `tags`, optional `draft` | Built in (`draft` hidden in production) |
-| Astro Cactus | `content/posts/` (notes in `content/notes/`) | `title`, `description`, `publishDate`, optional `tags`, optional `draft`, optional `coverImage` | Built in (`draft` filtered in production) |
-| AstroWind | `src/data/post/` (MDX) | `title`, `excerpt`, `publishDate`, optional `draft`, optional `image` | Built in |
-| Custom minimal blog | create `src/content/blog/` if missing | `title`, `description`, `pubDate`, `draft` | Add if missing |
+- **Posts folder:** `src/content/posts/` with Markdown files (`.md`).
+- **Collection config** in `src/content.config.ts` using Astro's `glob()` loader:
 
-Tasks:
+  ```ts
+  import { defineCollection } from 'astro:content';
+  import { glob } from 'astro/loaders';
+  import { z } from 'astro/zod';
 
-1. Confirm the collection uses Astro's `glob()` loader over local Markdown/MDX files. If the theme fetches content from a hosted CMS or stores posts in code files, either adapt it to a local Markdown collection or explain that Obsidian won't fit this theme and offer the closest theme that supports it.
-2. Make sure a **draft** field exists and is filtered out in production, e.g.:
-   ```ts
-   getCollection('blog', ({ data }) => (import.meta.env.PROD ? data.draft !== true : true));
-   ```
-3. Add a sample post so the user sees how it looks, and confirm a post with `draft: true` doesn't appear in `npm run build` output.
-4. **Images:** test that a relative Markdown image inside a post works in a production build. Standard pattern:
-   ```md
-   ![Alt text describing the image](./images/my-photo.jpg)
-   ```
-   with the file at `posts-folder/images/my-photo.jpg`. If the theme/schema can't handle relative images in Markdown bodies, either fix the rendering or document a different working path (e.g. `public/images/`) in the template. Keep the attachment folder inside the posts folder so Obsidian's "subfolder under current folder" setting puts new images next to posts.
-5. **Create the post template at `templates/blog-post.md`** (repo root, *outside* the content folder so Astro doesn't treat it as a post). Match the theme's exact schema, e.g. for Astro Paper:
+  const posts = defineCollection({
+    loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string(),
+      pubDate: z.coerce.date(),
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+    }),
+  });
 
-   ```md
-   ---
-   title: "Your post title"
-   description: "One sentence shown in previews and search results."
-   pubDatetime: 2026-12-21T10:00:00Z
-   tags:
-     - notes
-   draft: true
-   ---
+  export const collections = { posts };
+  ```
 
-   Write your post here. Drag an image in to embed it.
-   ```
+- **Pages:** a `/posts` listing page (cards or a simple list of all published posts, newest first) and a `/posts/[id].astro` page using `getStaticPaths()` + `render(post)`. Newest-first sort by `pubDate`. URLs are `/posts/<file-name>`.
+- **Drafts:** filter them out in production:
+  ```ts
+  getCollection('posts', ({ data }) => (import.meta.env.PROD ? data.draft !== true : true));
+  ```
+- Add a sample post (e.g. `hello-world.md`) so the user sees how it looks, and confirm a post with `draft: true` doesn't appear in `npm run build` output.
+- **Images:** test a relative Markdown image inside a post with a production build:
+  ```md
+  ![Alt text describing the image](./images/my-photo.jpg)
+  ```
+  with the file at `src/content/posts/images/my-photo.jpg`. If Astro doesn't resolve relative Markdown images in your setup, use files in `public/images/` and write `![Alt text](/images/my-photo.jpg)` — then put the Obsidian attachment folder in `public/images` instead and note that in `WRITING.md`.
+- **Post template** at `templates/blog-post.md` (project root, *outside* the content folder so Astro doesn't treat it as a post):
 
-   For Cactus use `publishDate` instead of `pubDatetime`; for AstroWind use `publishDate` + `excerpt` and save as `.mdx` if needed (if the theme only loads `.mdx`, name the template `blog-post.mdx` and tell the user). Keep default `draft: true` so a new post isn't published by accident, and tell the user to flip it to `false` when ready.
+  ```md
+  ---
+  title: "Your post title"
+  description: "One sentence shown in previews and search results."
+  pubDate: 2026-12-21T10:00:00Z
+  tags:
+    - notes
+  draft: true
+  ---
 
-6. If the user's chosen theme has no posts section at all and they want a CMS, add a minimal blog collection (`src/content/blog/` + `src/content.config.ts` schema + `/blog` index + `/blog/[id]` page) before continuing — only if the user wants it.
+  Write your post here. Drag an image in to embed it.
+  ```
+
+  Keep `draft: true` by default so a new post isn't published by accident, and tell the user to flip it to `false` when ready. Use ISO dates (`2026-12-21` or `2026-12-21T10:00:00Z`); `z.coerce.date()` accepts either.
 
 ### 2. Put the site on GitHub
 
@@ -148,7 +158,7 @@ Pick whichever the user is more comfortable with. Both are free.
 1. In Obsidian: create a new note in the posts folder, insert the `blog-post` template, set a real title and a one-line description, write a sentence, set `draft: false`, and save.
 2. Publish with the chosen method (commit-and-sync, or Commit → Push in GitHub Desktop).
 3. Open the Cloudflare dashboard → **Workers & Pages** → the site → **Deployments** and watch the new build (usually 1–3 minutes).
-4. Open the live site and find the post (URL usually `/posts/<file-name>` or `/blog/<file-name>` — check the theme). Check it on a phone too.
+4. Open the live site and find the post (at `/posts/<file-name>`). Check it on a phone too.
 5. If it doesn't appear: confirm `draft: false`, confirm the push arrived on GitHub (fresh commit), wait for the build to finish, check build logs.
 
 ### 5. Troubleshooting writes/builds
