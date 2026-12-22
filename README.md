@@ -17,9 +17,9 @@ No coding experience needed. You don't need to have used AI before. This pages w
 
 Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
 
-## How your site's look is designed
+## The process: You direct the visuals, AI handles the technical stuff
 
-The skill designs your site from scratch — no templates. It starts from the kind of site you're making:
+The process starts by first understanding the kind of site you're making:
 
 | Site type | Default layout |
 | --- | --- |
@@ -28,9 +28,9 @@ The skill designs your site from scratch — no templates. It starts from the ki
 | Blog / writing | Home with recent posts + About; each post on its own page |
 | Small business / landing page | Hero saying what you offer, services/features, about, contact |
 
-Then share inspiration if you like: drop a screenshot in your folder, paste a link to a site you love, or just describe the vibe — the skill styles the site to match (colors, fonts, spacing, photo style, layout). It's inspiration only: it won't copy another site's branding, logo, images, or text, and you'll get a close match in style rather than a pixel-perfect copy. (Image understanding needs a model that accepts images; otherwise describe the look in words.) **You can change anything — colors, fonts, layout, images, text, everything.**
+Then you will share a web design or some inspiration reference as the jumping off point for how your site will look. This skill will be very good at getting all the technical aspects of your website. But when it comes to visuals, it can follow directions well but it is more on you to guide how the site looks to get it to make your vision for your website come to life.
 
-## Your to-do list
+## Your to-do list once you have your visual direction
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
