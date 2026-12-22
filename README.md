@@ -5,7 +5,7 @@ for hosting, software, or AI. The only thing that might cost money is a web addr
 (a domain name, usually about $10–12 a year). You can even start without one, using a
 free Cloudflare web address.
 
-No coding experience needed. You don't need to have used AI before. This pages walks you through every step, asks you for your content and preferences, and does the technical work.
+No coding experience needed. You don't need to have used AI before. This page walks you through every step, asks you for your content and preferences, and does the technical work.
 
 ## Tools used to build your website
 
@@ -19,7 +19,7 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 
 ## The process: You direct the visuals, AI handles the technical stuff
 
-The process starts by first understanding the kind of site you're making:
+The process starts with understanding the kind of site you're making:
 
 | Site type | Default layout |
 | --- | --- |
@@ -28,9 +28,9 @@ The process starts by first understanding the kind of site you're making:
 | Blog / writing | Home with recent posts + About; each post on its own page |
 | Small business / landing page | Hero saying what you offer, services/features, about, contact |
 
-Then you will share a web design or some inspiration reference as the jumping off point for how your site will look. This skill will be very good at getting all the technical aspects of your website. But when it comes to visuals, it can follow directions well but it is more on you to guide how the site looks to get it to make your vision for your website come to life.
+Then share a screenshot, a link, or an example site you like as the jumping-off point for how your site should look — or let the skill pick a clean starting look. The skill is strong on the technical side; on visuals it follows your direction well, but the vision is yours. The more clearly you show or describe the look you want, the closer it gets to what you pictured.
 
-## Your to-do list once you have your visual direction
+## Your to-do list (you'll set the visual direction in step 5)
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
