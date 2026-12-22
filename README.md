@@ -7,6 +7,14 @@ free Cloudflare web address.
 
 No coding experience needed. You don't need to have used AI before. This page walks you through every step, asks you for your content and preferences, and does the technical work.
 
+## The process: You direct the visuals, AI handles the technical stuff
+
+This skill works best when you have an idea of the website you would like.
+**If you have a vision for a website you would like, follow the steps below and this skill should bring it to life.**
+
+You will share a screenshot, a link, or an example site you like as the jumping-off point for how your site should look. The skill is will do a good job handling the technical side. Getting the visuals requires a little more hand holding with AI, but follows your direction well and can make your vision happen. The more clearly you show or describe the look you want, the closer it gets to what you pictured.
+
+
 ## Tools used to build your website
 
 - [OpenCode](https://opencode.ai) free models — the AI that builds it with you (or another AI coding agent if you already use one)
@@ -16,19 +24,6 @@ No coding experience needed. You don't need to have used AI before. This page wa
 - [Obsidian](https://obsidian.md) — optional: free writing app, used as your simple CMS
 
 Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
-
-## The process: You direct the visuals, AI handles the technical stuff
-
-The process starts with understanding the kind of site you're making:
-
-| Site type | Default layout |
-| --- | --- |
-| Personal homepage | One page: name + tagline, short bio, links, optional photo |
-| Portfolio | Intro + project grid (thumbnails, titles, short descriptions) + About/Contact |
-| Blog / writing | Home with recent posts + About; each post on its own page |
-| Small business / landing page | Hero saying what you offer, services/features, about, contact |
-
-Then share a screenshot, a link, or an example site you like as the jumping-off point for how your site should look — or let the skill pick a clean starting look. The skill is strong on the technical side; on visuals it follows your direction well, but the vision is yours. The more clearly you show or describe the look you want, the closer it gets to what you pictured.
 
 ## Your to-do list (you'll set the visual direction in step 5)
 
