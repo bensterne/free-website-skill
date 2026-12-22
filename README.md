@@ -18,7 +18,7 @@ You'll share a screenshot, a link, or an example site you like as the jumping-of
 
 - [OpenCode](https://opencode.ai) free models — the AI that builds it with you (or another AI coding agent if you already use one)
 - [Astro](https://astro.build) — website builder
-- [Node.js](https://nodejs.org) — the engine that runs Astro and builds your site (the skill checks it, and helps you install it if needed)
+- [Node.js](https://nodejs.org) — the engine that runs Astro and builds your site (v22.23.4 or newer; the skill checks it, and helps you install it if needed)
 - [Cloudflare Workers free plan](https://workers.cloudflare.com/) — hosting
 - [Obsidian](https://obsidian.md) — optional: free writing app, used as your simple CMS
 
@@ -29,10 +29,12 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
 1. **Make a folder for your website.** Create an empty folder somewhere easy to find — for example `Documents/my-website`. This is where your site's files will live, and the folder you'll reopen later to make changes. You can leave it empty (the skill fills it in) — or drop in your logo, photos, text, or a screenshot of a site design you like; the skill will look at what's in the folder.
-2. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with all AI coding agents (Claude Code, Cursor, etc.). Open the website folder from step 1 in your agent (in OpenCode: **Open Folder**).
-3. **Pick a model.** If you're using OpenCode, open the model picker (in the terminal app, type `/models`) and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and the best free option for coding). If it's not listed, pick any model marked **Free** — free models rotate, and no account is needed.
-4. **Add the skill.** In OpenCode, just paste this message:
-   > Add this skill to OpenCode: https://github.com/bensterne/make-free-website-skill
+2. **Open your coding agent.** If you do not pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) — it's open-source and has a generous free tier. Otherwise, this skill works with other AI coding agents that support `SKILL.md` skills (e.g. Claude Code). Open the website folder from step 1 in your agent (in OpenCode: **Open Folder**).
+3. **Pick a model.** If you're using OpenCode, open the model picker — click the model name in the chat box in OpenCode Desktop (or type `/models` in the terminal app) — and choose the model you want to use. If available, we recommend **Muse Ember 1.1** (free, made by Meta (US), and a strong free option for coding). If it's not listed, pick any model marked **Free** — free models rotate, and no account is needed.
+4. **Add the skill.** In OpenCode, paste this message:
+   > Install the make-free-website skill from https://github.com/bensterne/make-free-website-skill: get the repo, copy `skills/make-free-website` to `.opencode/skills/make-free-website` in this folder (or `~/.config/opencode/skills/make-free-website` to use it in every folder), then reload.
+   
+   If the skill isn't offered right away, start a new chat or run `/reload`. Using another skill-compatible agent (e.g. Claude Code)? Copy the same folder into its skills directory (`~/.claude/skills/make-free-website` for Claude Code).
 5. **Start the skill. Request the site you really want.** In the chat, describe it — a sentence or two is plenty, and more detail helps. Have a screenshot or a link to a site whose look you love? Put the screenshot in your folder from step 1, attach it in chat, or paste the link, and say "make it feel like this" (image understanding needs a model that accepts images; otherwise describe the look in words). Then paste the prompt:
    > Use the make-free-website skill to build me a website: [describe the site you want]
    
@@ -98,6 +100,8 @@ Safety notes: the agent never needs your passwords, login codes, or card details
 **Do I need paid Obsidian Sync?** No. GitHub is the sync; Obsidian itself is free, including for business use.
 
 **What if I want to change the design later?** Ask the agent — colors, fonts, layout, images, and page structure can all be changed. Bigger redesigns just take a bit more work.
+
+**Can I go beyond a simple static site later?** Yes — this is a starting point. The same Astro + Cloudflare setup can grow into a more open-ended personal site with animations, interactive visuals, a contact form (a small serverless function + email service), analytics, and more. See an example at <https://bensterne.com> (source: <https://github.com/bensterne/ben-site>). Some extras need a little server code or third-party accounts — ask the agent when you're ready.
 
 **Will this stay free forever?** Cloudflare's free plan, OpenCode's free models, and registrar prices can change. The repo links to the official pages so you can check before relying on anything.
 

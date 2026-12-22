@@ -5,7 +5,8 @@ The site is a static Astro build served as a Workers static-assets project via C
 
 ## Requirements
 
-- Node.js **22.18 or newer** (current LTS; `cf` needs a modern Node, Bun is not supported). Check with `node -v`. Install from <https://nodejs.org>.
+- Node.js **22.23.4 or newer** (the current LTS; Astro 7 needs 22.23.4+, `cf` needs 22.19+; Bun is not supported). Check with `node -v`. Install from <https://nodejs.org>.
+- `cf` is in beta — commands and config can change. If a flag or behavior differs from this guide, check `npx cf --help` or <https://developers.cloudflare.com/cf/>.
 - A free Cloudflare account: <https://dash.cloudflare.com/sign-up> (no credit card needed).
 - The `cf` CLI as a project dev dependency (`npm install -D cf`) and a `cloudflare.config.ts`.
 
@@ -96,7 +97,7 @@ Limits: 3,000 build minutes/month, 1 concurrent build, 20-minute timeout on the 
 | Symptom | Likely cause / fix |
 | --- | --- |
 | `cf: command not found` | Use `npx cf ...` (the project has `cf` as a dev dependency). Don't install globally unless needed. |
-| `cf` complains about Node version / config won't load | Node is too old. Install Node 22.18+ (current LTS), reopen the terminal/OpenCode, retry. Check `node -v`. `cloudflare.config.ts` also needs `"type": "module"` in `package.json`. |
+| `cf` complains about Node version / config won't load | Node is too old. Install Node 22.23.4+ (current LTS), reopen the terminal/OpenCode, retry. Check `node -v`. `cloudflare.config.ts` also needs `"type": "module"` in `package.json`. |
 | `cf` says it can't find/parse config or imports fail | Run commands from the project root where `cloudflare.config.ts` lives. Ensure `npm install` has been run. |
 | Login doesn't stick / wrong account | `npx cf auth whoami`, then `npx cf auth login --force`. On remote sessions use `--no-browser`. Multiple accounts: select the right one when prompted or set `accountId` in config. |
 | `cf deploy` build fails | Reproduce with `npm run build` locally and read the first error. Common causes after Obsidian edits: missing/invalid frontmatter (quote values containing `:`, use valid dates), missing required fields, wrong image paths. Fix locally, rebuild, redeploy. |

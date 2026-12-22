@@ -47,12 +47,12 @@ Ask one quick question (if it isn't already clear from their message):
 Check the environment silently with the shell:
 
 ```bash
-node -v   # need v22.18 or newer (current Node.js LTS)
+node -v   # need v22.23.4 or newer (current Node.js LTS, e.g. 24.x)
 npm -v
 git --version   # optional; needed only for GitHub steps later
 ```
 
-- If Node is missing or too old, walk the user through installing the current LTS from <https://nodejs.org> (macOS Homebrew `brew install node` only if Homebrew is already present; Windows: official installer; Linux: official or distro packages). After install, have them fully quit and reopen OpenCode if the terminal can't see the new version.
+- If Node is missing or older than **22.23.4**, walk the user through installing the current LTS from <https://nodejs.org> (macOS Homebrew `brew install node` only if Homebrew is already present; Windows: official installer; Linux: official or distro packages). Astro 7 needs Node 22.23.4+; `cf` needs 22.19+. After install, have them fully quit and reopen OpenCode if the terminal can't see the new version, then check `node -v` again.
 - Don't fix things the user didn't ask about. Git can wait until Phase 9.
 - Project folder: run `pwd` and `ls -A`, and note any files the user placed there (logo, photos, text, or a design screenshot). Ask only if it's unclear from the name whether an image is site content or a design reference. If you're in an empty folder the user created for the site (or one with only files they added for it), that's the project folder — build in it directly. If you're in their home directory, Downloads, Desktop, or an unrelated project, create `~/sites/<site-slug>` in Phase 4 and tell the user the path. Never overwrite a non-empty folder or build inside this skill's repo.
 
@@ -79,7 +79,7 @@ git --version   # optional; needed only for GitHub steps later
   3. Turn it into the site's design in Phase 5: CSS custom properties for the palette, type choices, spacing, and section order — keeping readable contrast and a mobile-first layout.
   4. Don't copy another site's branding, logo, photos, text, or code. Say plainly: "I'll get you a close match in style, not an exact pixel copy." Record the design notes in `SITE.md` (palette, fonts, vibe, reference note).
 
-**Demo request:** use the default layout for the site type they name (or a personal homepage if they have no preference) and skip to Phase 4.
+**Demo request:** use the default layout for the site type they name (or a personal homepage if they have no preference), then follow Phase 3 → Demo mode (then Phase 4).
 
 Record the design direction in `SITE.md` when the folder exists (Phase 4).
 
@@ -91,7 +91,7 @@ Skip the interview. Use the default layout for the site type (or a personal home
 
 ### Full interview
 
-Ask only what you still need — 4–5 quick questions, suggesting sensible defaults. Don't interrogate.
+Ask only what you still need — 5–6 quick questions, suggesting sensible defaults. Don't interrogate.
 
 1. Site name/title and a one-sentence description.
 2. What pages they want. Default: **Home** + **About/Contact**; add **Posts** if they want a blog/CMS.
@@ -106,26 +106,32 @@ Confirm the summary in chat, then create the project (Phase 4) and save the brie
 
 ## Phase 4 — Create the project
 
-Pick the location: if the session is open in a folder the user made for the site (checked in Phase 1) — even if they dropped a logo, photos, text, or a screenshot in it — use that folder. Otherwise use `~/sites/<site-slug>` where `<site-slug>` is lowercase words with hyphens, and tell the user the path. Don't put the project inside this skill's repo. Never delete or overwrite the user's own files; if a file name would collide, ask. Below, `$SITE` means the chosen folder.
+Pick the location: if the session is open in a folder the user made for the site (checked in Phase 1) — even if they dropped a logo, photos, text, or a screenshot in it — use that folder. Otherwise use `~/sites/<slug>` and tell the user the path. Don't put the project inside this skill's repo. Below, `$SITE` is that folder, and every remaining shell command should run with `$SITE` as its working directory (pass the directory to the shell tool, or `cd "$SITE"` at the start of each call).
 
-```bash
-mkdir -p "$SITE" && cd "$SITE"
-npm create astro@latest . -- --template minimal --no-install --no-git --yes
-```
+**Project name:** derive a slug from the folder/name — lowercase, spaces and underscores → hyphens, drop anything that isn't a letter, digit, or hyphen, and trim leading/trailing hyphens (max 63 chars). Use the same slug for `package.json` `"name"` and the Worker `name` in `cloudflare.config.ts`.
 
-- If the flags differ, check `npm create astro@latest -- --help`.
-- If Astro refuses because the folder already has the user's files, scaffold in a temp folder and copy it in:
+**Scaffold the minimal Astro project.** `create-astro` does *not* error on a non-empty folder — with `--yes` it quietly creates a randomly named subfolder (e.g. `./lonely-velocity`). So:
+
+- **Empty folder** (nothing in `ls -A "$SITE"` except `.DS_Store`): scaffold directly into it.
+  ```bash
+  mkdir -p "$SITE" && cd "$SITE"
+  npm create astro@latest . -- --template minimal --no-install --no-git --yes --no-ai
+  ```
+- **Folder already has the user's files:** scaffold in a temp folder, check for collisions, then merge — never overwrite the user's own files.
   ```bash
   TMP="$(mktemp -d)"
-  npm create astro@latest "$TMP/site" -- --template minimal --no-install --no-git --yes
-  cp -a "$TMP/site/." "$SITE/"
-  rm -rf "$TMP"
+  npm create astro@latest "$TMP/site" -- --template minimal --no-install --no-git --yes --no-ai
+  for f in README.md .gitignore package.json .vscode; do [ -e "$SITE/$f" ] && echo "collision: $f"; done
   ```
+  - For any collision with something the user wrote or needs (e.g. their `README.md` or `package.json`), ask before changing it. Copy non-colliding scaffold files in, and for `.gitignore` append the missing entries instead of replacing it.
+  - If there are no collisions, `cp -a "$TMP/site/." "$SITE/"`; then `rm -rf "$TMP"`.
+- If a flag like `--no-ai` isn't recognized, run `npm create astro@latest -- --help` and drop it.
+- **Windows:** these commands are POSIX. Use PowerShell equivalents (`New-Item`, `Copy-Item`, `Remove-Item`, `Join-Path $env:TEMP …`) or ask the user to run this part in WSL/Git Bash — don't run them in cmd/PowerShell as-is.
 
-Then:
+Then (with `$SITE` as the working directory):
 
-1. `npm install` in the project folder.
-2. Set `"name"` in `package.json` to the folder name (lowercase words with hyphens) and make sure `"type": "module"` is present (needed for `cloudflare.config.ts`).
+1. `npm install`.
+2. Set `"name"` in `package.json` to the slug and make sure `"type": "module"` is present (needed for `cloudflare.config.ts`). Keep any `"engines"` Node requirement the scaffold adds; Node must be 22.23.4+.
 3. `npm install -D cf` (Cloudflare's CLI).
 4. Create `cloudflare.config.ts` in the project root:
 
@@ -134,7 +140,7 @@ import { defineConfig } from 'cf/config';
 
 export default defineConfig({
   worker: {
-    name: '<worker-name>', // lowercase letters, digits, hyphens; must match the Worker name in Cloudflare
+    name: '<worker-name>', // the slug — lowercase letters, digits, hyphens; must match the Worker name in Cloudflare
     compatibilityDate: '<YYYY-MM-DD>', // today's date
     assets: {
       notFoundHandling: '404-page',
@@ -143,7 +149,7 @@ export default defineConfig({
 });
 ```
 
-5. Ensure `.gitignore` contains: `node_modules/`, `dist/`, `.astro/`, `.cloudflare/`, `.DS_Store`, `.env*` (keep `.env.example` if present), `.obsidian/workspace*.json`, `.obsidian/plugins/obsidian-git/data.json`.
+5. Ensure `.gitignore` contains: `node_modules/`, `dist/`, `.astro/`, `.cloudflare/`, `.DS_Store`, `.env*`, `!.env.example`, `.obsidian/workspace*.json`, `.obsidian/plugins/obsidian-git/data.json`.
 6. Run `npm run build`. Fix any baseline problems before building the site.
 
 Write `SITE.md` now from the Phase 3 brief (in demo mode: what you built, the layout used, and that it's a demo to customize).
@@ -153,7 +159,7 @@ Write `SITE.md` now from the Phase 3 brief (in demo mode: what you built, the la
 Work in small iterations and show progress.
 
 1. Set up the shared foundation: a base layout (`BaseLayout.astro`) with head metadata, header/nav, and footer; global CSS with design tokens (colors, fonts, spacing as CSS custom properties) based on the design direction and any inspiration. Keep it original, clean, and readable — one font family (or a system font stack) and at most one accent color go a long way.
-2. Build the pages from the brief using the default layout for the site type (Phase 2). Use the files the user placed in the folder — copy photos/logo into the right asset folders; keep inspiration screenshots out of the published site.
+2. Build the pages from the brief using the default layout for the site type (Phase 2). Use the files the user placed in the folder — copy photos/logo into the right asset folders. Keep inspiration screenshots out of the published site: move reference files outside the project folder, or into a `reference/` folder listed in `.gitignore`, so they don't get committed later.
 3. Quality basics:
    - Unique page `<title>` and meta description; Open Graph defaults; canonical URL driven by `site` in the Astro config.
    - Semantic HTML, skip link, visible focus styles, good color contrast, `alt` text for meaningful images.
@@ -215,7 +221,7 @@ If the user doesn't want GitHub, skip this phase — they can edit by asking you
 
 ## Phase 10 — Handoff
 
-Write or update `README.md` in the user's **site** folder:
+Write or update `README.md` in the user's **site** folder (if the user already has their own `README.md`, ask before replacing it):
 
 - What the site is, live URL(s), domain renewal date (if any).
 - How to preview (`npm run dev`) and deploy (`npx cf deploy`, or automatic via GitHub if set up).
@@ -231,6 +237,7 @@ Finish with a short, friendly summary for the user:
 - How to ask for changes later: "Open this folder in OpenCode and tell me what to change."
 - Optional next steps they skipped (domain, Obsidian).
 - Where they're signed in (Cloudflare dashboard link).
+- **Send them off:** this is a starting point. The same Astro + Cloudflare setup can grow into a much more open-ended personal site — animations, interactive visuals, a contact form backed by a small serverless function and email service, analytics, custom layouts, and more. Point them to an example: <https://bensterne.com> (source: <https://github.com/bensterne/ben-site>). Mention that extras like forms or analytics may need a little server code or third-party accounts (some free, some paid), and that the same agent in this folder can help add them whenever they're ready.
 
 ## Hard rules
 
