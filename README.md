@@ -17,28 +17,18 @@ No coding experience needed. You don't need to have used AI before. This pages w
 
 Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
 
-## Free themes you can start from
+## How your site's look is designed
 
-The skill asks what kind of site it is — personal homepage, portfolio, blog/writing, or small business — then starts from the default free theme for that type (custom minimal for a personal homepage, AstroWind for portfolio/business, Astro Paper for blogs). Then share some inspiration: a screenshot in your folder or chat, a link to a site you love, or a few words about the vibe, and it styles the site to match. Either way, **you can change anything — colors, fonts, layout, images, text, everything.**
+The skill designs your site from scratch — no templates. It starts from the kind of site you're making:
 
-Want to see or pick a theme yourself? Here are the free, open-source themes the skill uses (all MIT licensed — free to use and modify, just keep the license file), with live demos you can click:
+| Site type | Default layout |
+| --- | --- |
+| Personal homepage | One page: name + tagline, short bio, links, optional photo |
+| Portfolio | Intro + project grid (thumbnails, titles, short descriptions) + About/Contact |
+| Blog / writing | Home with recent posts + About; each post on its own page |
+| Small business / landing page | Hero saying what you offer, services/features, about, contact |
 
-| Theme | Best for | Live demo | Where posts live |
-| --- | --- | --- | --- |
-| [Astro Paper](https://github.com/satnaing/astro-paper) | Writing and blogs — clean, fast, accessible, search and dark mode built in | <https://astro-paper.pages.dev/> | `src/content/posts/` |
-| [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus) | Blogs and short notes — simple, typography-first | <https://astro-cactus.chriswilliams.dev/> | `content/posts/` and `content/notes/` |
-| [AstroWind](https://github.com/arthelokyo/astrowind) | Small business, landing pages, portfolios with a blog | <https://astrowind.vercel.app/> | `src/data/post/` |
-| **Custom minimal** (built by the agent) | Simple personal pages where a theme would be overkill | — | Added on request |
-
-Prefer to browse yourself? These directories list lots of free Astro themes:
-
-- **Astro's official theme directory, filtered to free:** <https://astro.build/themes/1/?price%5B%5D=free> — add a category to narrow it down, e.g. `&categories%5B%5D=blog` or `&categories%5B%5D=portfolio`.
-- **GitHub topic `astro-theme`:** <https://github.com/topics/astro-theme>
-- **Awesome Astro (community list):** <https://github.com/one-aalam/awesome-astro>
-
-Found one you like? Paste the link into OpenCode. The skill checks it first: free license, still maintained, works with the current Astro version, and has Markdown posts (so Obsidian works later). Some listings in directories are paid or only free in name — the skill will tell you if your pick won't work and suggest a free alternative. More detail: [skills/make-free-website/references/themes.md](skills/make-free-website/references/themes.md).
-
-Have a site whose look you love? Drop a screenshot of it into your website folder, attach it in chat, or paste a link and say "make it feel like this." The skill uses it as **inspiration** — colors, fonts, spacing, photo style, layout — while still starting from a free theme (or a custom build) and adapting it. Expect a close match in style, not a pixel-perfect clone, and it won't copy another site's branding, logo, images, or text. (Image understanding needs a model that accepts images; if yours doesn't, describe the look in a sentence instead.)
+Then share inspiration if you like: drop a screenshot in your folder, paste a link to a site you love, or just describe the vibe — the skill styles the site to match (colors, fonts, spacing, photo style, layout). It's inspiration only: it won't copy another site's branding, logo, images, or text, and you'll get a close match in style rather than a pixel-perfect copy. (Image understanding needs a model that accepts images; otherwise describe the look in words.) **You can change anything — colors, fonts, layout, images, text, everything.**
 
 ## Your to-do list
 
@@ -54,7 +44,7 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
    
    Not sure what you want yet? Ask for a demo instead.
    
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, starts from the default free theme for that type, styles it to any inspiration you shared, asks a few quick questions, and builds your site around your request. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, designs it from scratch around your request and any inspiration you shared, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
 6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Where to buy a domain
@@ -89,9 +79,9 @@ The full step-by-step walkthrough is in [skills/make-free-website/references/cms
 ## What the skill does for you
 
 1. Checks your computer has Node.js (and helps install it if not).
-2. Asks what kind of site it is, starts from the default free theme for that type, and styles it to any inspiration you share (screenshot, link, or words).
+2. Asks what kind of site it is and designs a clean site from scratch, styled to any inspiration you share (screenshot, link, or words).
 3. Asks a few plain questions and writes down a one-page brief.
-4. Creates the Astro project, replaces demo content with yours, and gets it looking right.
+4. Creates the Astro project, builds your pages and content, and gets it looking right.
 5. Checks the build, links, mobile layout, accessibility, and page metadata.
 6. Signs you in to Cloudflare (in your browser) and publishes the site for free.
 7. Optionally helps you buy and connect a domain.
@@ -113,7 +103,7 @@ Safety notes: the agent never needs your passwords, login codes, or card details
 
 **Do I need paid Obsidian Sync?** No. GitHub is the sync; Obsidian itself is free, including for business use.
 
-**What if I want to change themes later?** Ask the agent. Simple tweaks (colors, fonts, layout) are quick; switching themes means moving your content, which the agent can help with.
+**What if I want to change the design later?** Ask the agent — colors, fonts, layout, images, and page structure can all be changed. Bigger redesigns just take a bit more work.
 
 **Will this stay free forever?** Cloudflare's free plan, OpenCode's free models, and registrar prices can change. The repo links to the official pages so you can check before relying on anything.
 
@@ -127,14 +117,13 @@ LICENSE                    MIT
 skills/make-free-website/
   SKILL.md                 The guided workflow the AI follows
   references/
-    themes.md              Curated free themes, directories, and how to vet a theme
     domains.md             Registrars, prices, renewals, connecting a domain
     deploy.md              Cloudflare login, deploy, custom domain, auto-deploy, troubleshooting
     limits.md              What's free, the limits, and when to re-check
     cms-obsidian.md        GitHub + Workers Builds + Obsidian CMS walkthrough
 ```
 
-Contributions welcome — especially re-verifying prices and free-tier limits, testing the workflow on a clean machine, and adding more vetted free themes. Please update the "checked" dates when you verify numbers.
+Contributions welcome — especially re-verifying prices and free-tier limits, testing the workflow on a clean machine, and improving the site-building and design guidance. Please update the "checked" dates when you verify numbers.
 
 ## License
 
