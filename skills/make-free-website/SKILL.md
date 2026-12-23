@@ -69,9 +69,11 @@ git --version   # optional; needed only for GitHub steps later
 
 - Tell them in one sentence what you're building, e.g. "I'll design a clean blog for you from scratch — you can change anything." Reassure them: **colors, fonts, layout, images, and text can all be changed.**
 
-**Invite inspiration — one light question:**
+**Invite inspiration — ask this once before building** (skip only if they already shared a screenshot/link or said "you pick"):
 
-"Have a site or look you love? Drop a screenshot in your folder, paste a link, or describe the vibe — I'll style the site to match." If they don't have one, just carry on.
+> Have a site or look you love? Drop a screenshot in your folder, paste a link, or describe the vibe — I'll style the site to match. If you don't have one, I'll start with a clean look and you can tell me what you think.
+
+If they don't have one, just carry on. **If you end up building without having asked — or they never shared a style direction — you must ask for their reaction to the look at the first preview (Phase 5, step 5).**
 
 - Inspiration image or reference site (attached in chat, in the project folder, or a link) → treat it as **style guidance, not a design to clone**:
   1. Images: if the current model can't read images, say so and ask for a short description of the look (or suggest switching to a vision-capable model) — never pretend to have seen an image. A link: try fetching the page (and its CSS) to read colors, fonts, and layout; if it can't be fetched or is mostly JavaScript, ask for a screenshot or a plain description.
@@ -167,7 +169,7 @@ Work in small iterations and show progress.
    - A `404.astro` page (matches `notFoundHandling: '404-page'`).
    - Optimize large photos (`astro:assets` `<Image>` where practical); don't ship 5 MB hero images.
 4. If the user wants a blog or posts/CMS: read `references/cms-obsidian.md` section "Prepare the content folder" and follow the standard posts collection there (`src/content/posts/`, schema, draft filtering, `templates/blog-post.md`, one sample post). If they don't want a CMS but want a blog, still set up the posts collection so posts are easy to edit.
-5. Start the dev server in the background (`npm run dev`, usually <http://localhost:4321>). Ask the user to open it in their browser and tell you what they think in plain words. Iterate on their feedback. Stop the dev server when done.
+5. Start the dev server in the background (`npm run dev`, usually <http://localhost:4321>). Ask the user to open it in their browser and tell you what they think in plain words. **Ask specifically what they think of the look** — colors, fonts, mood, layout — not just the text. If style inspiration wasn't shared earlier, always include this visual check-in: say what you chose, ask what they think, and offer 2–3 simple directions they could pick from (e.g. warmer, simpler, bolder headings, a different accent color). Update the design notes in `SITE.md` with anything they decide. Iterate on their feedback, then stop the dev server when they're happy or want to move on.
 
 Never paste large code blocks at the user; describe what changed.
 

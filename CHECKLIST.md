@@ -14,7 +14,7 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 - [ ] Share inspiration if you have it — a screenshot in the folder or chat, or a link to a site you love. The skill styles the site to match (close in style, not a copy; image understanding needs a model that accepts images) — colors, fonts, layout, images, and text can all be changed
 - [ ] Answer the skill's questions (content, pages, whether you want a blog/CMS)
 - [ ] If asked: install Node.js 22.23.4+ from <https://nodejs.org> (the skill helps)
-- [ ] Look at the preview (`http://localhost:4321`) and request changes until you like it
+- [ ] Look at the preview (`http://localhost:4321`) and tell the agent what you think of the design — request changes until you like it
 
 ## Publish it
 

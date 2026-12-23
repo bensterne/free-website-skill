@@ -43,7 +43,7 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 6. **Start the skill. Request the site you really want.** In the chat, paste this prompt:
    > Use the make-free-website skill to build me a website: [describe the site you want with as much or as little detail as you want.]
 
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, designs it from scratch around your request and any inspiration you shared, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, designs it from scratch around your request and any inspiration you shared, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost` and tell the agent what you think of the look (colors, fonts, layout), then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
 7. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Where to buy a domain
