@@ -37,7 +37,7 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 3. **Choose your folder in your coding agent.** In OpenCode Desktop, click **Open project** on the home screen (or in the sidebar) and choose that folder; its name should show as the current project.
 4. **Pick a model.** If you're using OpenCode, open the model picker, and choose the model you want to use. If available, the free model we recommend is **DeepSeek V4.1 Flash 1214**. If it's not listed, pick any model marked **Free** — free models rotate, and no account is needed. Prefer a US-made model? Choose **Muse Ember 1.1** (Meta) instead.
 5. **Add the skill.** In OpenCode, paste this message:
-   > Install the make-free-website skill from https://github.com/bensterne/make-free-website-skill: get the repo, copy `skills/make-free-website` to `.opencode/skills/make-free-website` in this folder (or `~/.config/opencode/skills/make-free-website` to use it in every folder), then reload.
+   > Install the make-free-website skill from https://github.com/bensterne/free-website-skill: get the repo, copy `skills/make-free-website` to `.opencode/skills/make-free-website` in this folder (or `~/.config/opencode/skills/make-free-website` to use it in every folder), then reload.
 
    If OpenCode doesn't offer the skill right away, start a new chat or run `/reload`.
 6. **Start the skill. Request the site you really want.** In the chat, paste this prompt:

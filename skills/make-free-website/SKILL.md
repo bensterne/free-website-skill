@@ -234,7 +234,7 @@ Write or update `README.md` in the user's **site** folder (if the user already h
 - How to preview (`npm run dev`) and deploy (`npx cf deploy`, or automatic via GitHub if set up).
 - Accounts used (Cloudflare; GitHub if set up), and where the site lives on disk.
 - What it costs (hosting $0, AI $0, domain ~$X/yr if bought).
-- "Built with the make-free-website skill: <https://github.com/bensterne/make-free-website-skill>".
+- "Built with the make-free-website skill: <https://github.com/bensterne/free-website-skill>".
 
 If CMS was set up, make sure `WRITING.md` exists. Update `SITE.md`.
 
