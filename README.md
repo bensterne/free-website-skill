@@ -7,6 +7,10 @@ free Cloudflare web address.
 
 No coding experience needed. You don't need to have used AI before. This page walks you through every step, asks you for your content and preferences, and does the technical work.
 
+## This is for **all** skill levels
+
+**No technical ability** is needed to build a website with this skill! I promise. All you need to be able to do is follow instructions and ask questions (to an AI tool) when you get stuck. This skill is designed to be fun (and maybe save you some money).
+
 ## The process: You direct the visuals, AI handles the technical stuff
 
 This skill works best when you have an idea of the website you would like.
