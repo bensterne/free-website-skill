@@ -161,7 +161,7 @@ Write `SITE.md` now from the Phase 3 brief (in demo mode: what you built, the la
 Work in small iterations and show progress.
 
 1. Set up the shared foundation: a base layout (`BaseLayout.astro`) with head metadata, header/nav, and footer; global CSS with design tokens (colors, fonts, spacing as CSS custom properties) based on the design direction and any inspiration. Keep it original, clean, and readable — one font family (or a system font stack) and at most one accent color go a long way.
-2. Build the pages from the brief using the default layout for the site type (Phase 2). Use the files the user placed in the folder — copy photos/logo into the right asset folders. Keep inspiration screenshots out of the published site: move reference files outside the project folder, or into a `reference/` folder listed in `.gitignore`, so they don't get committed later.
+2. Build the pages from the brief using the default layout for the site type (Phase 2). Use the files the user placed in the folder — copy photos/logo into the right asset folders. For visuals, no generative-AI images (see Hard rules): use the user's assets, CSS/SVG, or clearly licensed free photos the user chooses. Keep inspiration screenshots out of the published site: move reference files outside the project folder, or into a `reference/` folder listed in `.gitignore`, so they don't get committed later.
 3. Quality basics:
    - Unique page `<title>` and meta description; Open Graph defaults; canonical URL driven by `site` in the Astro config.
    - Semantic HTML, skip link, visible focus styles, good color contrast, `alt` text for meaningful images.
@@ -248,4 +248,5 @@ Finish with a short, friendly summary for the user:
 - Don't invent facts about prices, limits, or commands — check references or official docs.
 - Don't overwrite existing user files or folders; don't run destructive git commands.
 - Design and code from scratch — don't copy another site's branding, images, text, or code without permission.
+- **Never generate images or visuals with generative AI** — no AI image models, AI-made logos, illustrations, hero art, or photos. Use the user's own logo/photos, CSS/SVG shapes and typography, or openly licensed assets the user chooses. If they ask for an AI-generated visual, say this skill doesn't do that and offer those alternatives.
 - Never say a site is live until you've actually verified the URL loads.
