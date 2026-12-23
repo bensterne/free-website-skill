@@ -31,6 +31,7 @@ Read the relevant reference *before* its phase. Paths are relative to this file:
 Assume the user is **not** a developer and may never have used AI or a terminal. Many will use OpenCode Desktop.
 
 - Explain in plain language. If you must use a term, define it once ("domain — your site's address, like `example.com`").
+- **No jargon in messages to the user.** Never say command names, file paths, or implementation words like `npx`, `npm`, `cf`, terminal, CLI, bash, repo, config, deploy, canonical URL, port, Worker, or nameserver. Tell them what you're doing and what they need to do in plain English. Commands are for your tool calls, not for them to read or type. (Phase 7 has example launch wording.)
 - Do all technical work yourself: run commands, edit files, install packages, read build errors. The human only makes choices, looks at previews, and completes browser sign-ins or purchases.
 - One decision at a time. Before a big step, summarize what you're about to do in 2–4 plain bullets, then do it.
 - Never ask for passwords, one-time codes, API tokens, or card numbers in chat. Tell the user what to type into their browser or a login prompt, and wait for them to finish.
@@ -169,7 +170,7 @@ Work in small iterations and show progress.
    - A `404.astro` page (matches `notFoundHandling: '404-page'`).
    - Optimize large photos (`astro:assets` `<Image>` where practical); don't ship 5 MB hero images.
 4. If the user wants a blog or posts/CMS: read `references/cms-obsidian.md` section "Prepare the content folder" and follow the standard posts collection there (`src/content/posts/`, schema, draft filtering, `templates/blog-post.md`, one sample post). If they don't want a CMS but want a blog, still set up the posts collection so posts are easy to edit.
-5. Start the dev server in the background (`npm run dev`, usually <http://localhost:4321>). Ask the user to open it in their browser and tell you what they think in plain words. **Make the visual check-in a highlight, not an afterthought** — many people don't know what they want until they see it. Always ask specifically what they think of the look — colors, fonts, mood, layout — not just the text. Say what you chose and why, and offer 2–3 simple directions they could pick from (e.g. warmer, simpler, bolder headings, a different accent color, rearranged sections). Welcome any reaction, big or small; the first preview is a draft to react to whether or not they shared inspiration earlier. Update the design notes in `SITE.md` with anything they decide. Iterate on their feedback, then stop the dev server when they're happy or want to move on.
+5. Start the dev server in the background (`npm run dev`, usually <http://localhost:4321>). Ask the user to open it in their browser and tell you what they think in plain words. Give them the exact working link (if it uses a different port, just share that link — no need to explain why). **Make the visual check-in a highlight, not an afterthought** — many people don't know what they want until they see it. Always ask specifically what they think of the look — colors, fonts, mood, layout — not just the text. Say what you chose and why, and offer 2–3 simple directions they could pick from (e.g. warmer, simpler, bolder headings, a different accent color, rearranged sections). Welcome any reaction, big or small; the first preview is a draft to react to whether or not they shared inspiration earlier. Update the design notes in `SITE.md` with anything they decide. Iterate on their feedback, then stop the dev server when they're happy or want to move on.
 
 Never paste large code blocks at the user; describe what changed.
 
@@ -183,21 +184,25 @@ Never paste large code blocks at the user; describe what changed.
 
 ## Phase 7 — Publish to Cloudflare
 
-Read `references/deploy.md` before running this.
+Read `references/deploy.md` before running this. All commands below are yours to run — never show them to the user or ask the user to type them.
 
-1. Tell the user you're signing them in to Cloudflare, and that a browser window will open (or a link and code will be printed). If they don't have an account, they can create a free one at <https://dash.cloudflare.com/sign-up> — no credit card. They complete the sign-in themselves.
+1. Ask for the go-ahead in plain words, e.g.:
+   > "Glad you like it! Ready to put your site on the internet for free? I'll open a Cloudflare page in your browser for you to sign in — or create a free account (no credit card needed). You'll type your own password; I never see it."
+
+   Then run:
    ```bash
    npx cf auth login
    npx cf auth whoami
    ```
-2. Deploy from the project root:
+   A browser window opens, or `cf` prints a link and one-time code. If you get a link/code instead of a browser, give the user the link clearly and tell them exactly what to type. They complete the sign-in themselves (new account: <https://dash.cloudflare.com/sign-up>).
+2. Run the deploy yourself:
    ```bash
    npx cf deploy
    ```
-   First deploy creates the Worker and returns a `https://<worker>.<subdomain>.workers.dev` URL. If prompted to pick an account, ask the user which one is theirs (or pick the one they just created).
-3. Record the live URL in `SITE.md`. Verify it actually works (fetch it and open it in the browser); ask the user to check on their phone too.
-4. Set `site` in the Astro config to the live URL, then rebuild + redeploy so canonical links and social previews are correct. If a custom domain will be added right away, you can wait and set it once (Phase 8) — just don't forget.
-5. If anything fails, use the troubleshooting section in `references/deploy.md`. Never "fix" it by suggesting a paid plan.
+   First deploy creates the Worker and returns a `https://<worker>.<subdomain>.workers.dev` URL. Don't narrate command names. If prompted to pick an account, ask the user which one is theirs (or pick the one they just created).
+3. Record the live URL in `SITE.md`. Verify it actually works (fetch it and open it). Then tell the user simply: "Your site is live! Here's the link: <link>. Open it and check it on your phone too."
+4. Set `site` in the Astro config to the live URL, then rebuild and redeploy. Do this in your tool calls and say what you did simply, e.g. "I updated the site so link previews and search results point to the right address." If a custom domain will be added right away, you can wait and set it once (Phase 8) — just don't forget.
+5. If anything fails, use the troubleshooting section in `references/deploy.md`. Fix it in your tool calls and summarize what happened in one plain sentence. Never "fix" it by suggesting a paid plan.
 
 ## Phase 8 — Custom domain (optional)
 
