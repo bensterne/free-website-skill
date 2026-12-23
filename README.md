@@ -29,7 +29,7 @@ Everything is free except the optional domain: hosting, HTTPS, the AI, and the e
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
 1. **Make a folder for your website.** Create an empty folder somewhere easy to find (for example `Documents/my-website`). This is where your site's files will live, and the folder you'll reopen later to make changes.
-2. **Open your coding agent.** If you don't pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) (open-source, generous free tier); other agents that support `SKILL.md` skills (e.g. Claude Code) work too.
+2. **Open your coding agent.** If you don't pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) (open-source, generous free tier). If you are not using OpenCode, follow the equivalent steps below for their interface (should be similar).
 3. **Choose your folder in your coding agent.** In OpenCode Desktop, click **Open project** on the home screen (or in the sidebar) and choose that folder; its name should show as the current project.
 4. **Pick a model.** If you're using OpenCode, open the model picker, and choose the model you want to use. If available, the free model we recommend is **DeepSeek V4.1 Flash 1214**. If it's not listed, pick any model marked **Free** — free models rotate, and no account is needed. Prefer a US-made model? Choose **Muse Ember 1.1** (Meta) instead.
 5. **Add the skill.** In OpenCode, paste this message:
