@@ -1,9 +1,9 @@
 ---
-name: Make a Free Website
+name: Free Website Skill
 description: Build and publish a small personal website (portfolio, blog, or small business site) with Astro and Cloudflare Workers for $0 plus an optional ~$11/year domain, guiding people step by step even if they have never coded or used AI. Covers designing the site from scratch around the user's request and any inspiration, previewing, deploying, connecting a cheap domain, and optional auto-publish with an Obsidian-based CMS; can also generate a demo site from a short prompt to customize later. Use when someone wants a free or cheap personal site or demo site, asks about free website hosting, Astro sites, Cloudflare Workers static sites, cheap domains, or editing a site with Obsidian.
 ---
 
-# Make a Free Website
+# Free Website Skill
 
 ## Outcome
 
