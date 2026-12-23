@@ -28,7 +28,7 @@ You'll share a screenshot, a link, or an example site you like as the jumping-of
 
 Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
 
-## Your to-do list (you'll set the visual direction in step 6)
+## Your to-do list
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
