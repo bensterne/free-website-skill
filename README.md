@@ -28,21 +28,23 @@ You'll share a screenshot, a link, or an example site you like as the jumping-of
 
 Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
 
-## Your to-do list (you'll set the visual direction in step 5)
+## Your to-do list (you'll set the visual direction in step 6)
 
 A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or paste it into your notes.
 
 1. **Make a folder for your website.** Create an empty folder somewhere easy to find (for example `Documents/my-website`). This is where your site's files will live, and the folder you'll reopen later to make changes.
-2. **Open your coding agent.** If you don't pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) (open-source, generous free tier). If you are not using OpenCode, follow the equivalent steps below for their interface (should be similar).
+2. **Open your coding agent.** If you don't pay for an AI coding agent, install [OpenCode Desktop](https://opencode.ai/desktop) (open-source, generous free tier). If you are not using OpenCode, follow the equivalent steps for its interface (should be similar).
 3. **Choose your folder in your coding agent.** In OpenCode Desktop, click **Open project** on the home screen (or in the sidebar) and choose that folder; its name should show as the current project.
 4. **Pick a model.** If you're using OpenCode, open the model picker, and choose the model you want to use. If available, the free model we recommend is **DeepSeek V4.1 Flash 1214**. If it's not listed, pick any model marked **Free** — free models rotate, and no account is needed. Prefer a US-made model? Choose **Muse Ember 1.1** (Meta) instead.
 5. **Add the skill.** In OpenCode, paste this message:
    > Install the make-free-website skill from https://github.com/bensterne/make-free-website-skill: get the repo, copy `skills/make-free-website` to `.opencode/skills/make-free-website` in this folder (or `~/.config/opencode/skills/make-free-website` to use it in every folder), then reload.
+
+   If OpenCode doesn't offer the skill right away, start a new chat or run `/reload`.
 6. **Start the skill. Request the site you really want.** In the chat, paste this prompt:
-   > Use the make-free-website skill to build me a website: [describe the site you want in as much or little detail as you want.]
+   > Use the make-free-website skill to build me a website: [describe the site you want with as much or as little detail as you want.]
 
    The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, designs it from scratch around your request and any inspiration you shared, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost`, then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
-6. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
+7. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
 
 ## Where to buy a domain
 
