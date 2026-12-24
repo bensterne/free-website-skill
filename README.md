@@ -11,13 +11,6 @@ No coding experience needed. You don't need to have used AI before. This page wa
 
 **No technical ability** is needed to build a website with this skill! I promise. All you need to be able to do is follow instructions and ask questions (to an AI tool) when you get stuck. This skill is designed to be fun (and maybe save you some money).
 
-## The process: You direct the visuals, AI handles the technical stuff
-
-This skill works best when you have an idea of the website you would like.
-**If you have a vision for a website, follow the steps below and this skill will help bring it to life.**
-
-You'll share a screenshot, a link, or an example site you like as the jumping-off point for how your site should look — or simply react to a first draft; many people find what they like by seeing it. The skill does a great job on the technical side. Getting the visuals right takes a little more back-and-forth — it follows your direction well, and the more clearly you show or describe the look you want, the closer it gets to what you pictured.
-
 ## Tools used to build your website
 
 - [OpenCode](https://opencode.ai) free models — the AI that builds it with you (or another AI coding agent if you already use one)
