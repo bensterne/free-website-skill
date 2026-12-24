@@ -26,7 +26,7 @@ You'll share a screenshot, a link, or an example site you like as the jumping-of
 - [Cloudflare Workers free plan](https://workers.cloudflare.com/) — hosting
 - [Obsidian](https://obsidian.md) — optional: free writing app, used as your simple CMS
 
-Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/make-free-website/references/limits.md](skills/make-free-website/references/limits.md). Prices and free limits last checked **December 2026**.
+Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/free-website-skill/references/limits.md](skills/free-website-skill/references/limits.md). Prices and free limits last checked **December 2026**.
 
 ## Your to-do list
 
@@ -37,11 +37,11 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 3. **Choose your folder in your coding agent.** In OpenCode Desktop, click **Open project** on the home screen (or in the sidebar) and choose that folder; its name should show as the current project.
 4. **Pick a model.** If you're using OpenCode, open the model picker, and choose the model you want to use. If available, the free model we recommend is **DeepSeek V4.1 Flash 1214**. If it's not listed, pick any model marked **Free** — free models rotate, and no account is needed. Prefer a US-made model? Choose **Muse Ember 1.1** (Meta) instead.
 5. **Add the skill.** In OpenCode, paste this message:
-   > Install the make-free-website skill from https://github.com/bensterne/free-website-skill: get the repo, copy `skills/make-free-website` to `.opencode/skills/make-free-website` in this folder (or `~/.config/opencode/skills/make-free-website` to use it in every folder), then reload.
+   > Install the Free Website Skill from https://github.com/bensterne/free-website-skill: get the repo, copy `skills/free-website-skill` to `.opencode/skills/free-website-skill` in this folder (or `~/.config/opencode/skills/free-website-skill` to use it in every folder), then reload.
 
    If OpenCode doesn't offer the skill right away, start a new chat or run `/reload`.
 6. **Start the skill. Request the site you really want.** In the chat, paste this prompt:
-   > Use the make-free-website skill to build me a website: [describe the site you want with as much or as little detail as you want.]
+   > Use the Free Website Skill to build me a website: [describe the site you want with as much or as little detail as you want.]
 
    The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, designs it from scratch around your request and any inspiration you shared, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost` and tell the agent what you think of the look (colors, fonts, layout), then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
 7. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
@@ -59,7 +59,7 @@ You don't need one to start. When you want a custom address, this is the only th
 
 Tips for picking a name: short, easy to spell out loud, no hyphens or numbers if you can help it, and match the site's purpose. Avoid "premium" domains (often hundreds or thousands) and never pay extra for hosting, SSL, or privacy — all three are free here.
 
-Full domain guide, including how to connect one to Cloudflare: [skills/make-free-website/references/domains.md](skills/make-free-website/references/domains.md).
+Full domain guide, including how to connect one to Cloudflare: [skills/free-website-skill/references/domains.md](skills/free-website-skill/references/domains.md).
 
 ## Editing your site with Obsidian (free CMS)
 
@@ -73,7 +73,7 @@ A CMS is just a way to edit your site's content without touching code. The free 
 - It's all $0: Obsidian is free, the Obsidian Git plugin is free, GitHub is free, and Workers Builds includes 3,000 free build minutes every month.
 - The skill sets everything up with you: it prepares the posts folder + template, puts the site on GitHub, switches on automatic deploys, helps you install Obsidian and the Git plugin (or uses GitHub Desktop if you'd rather avoid tokens), and tests a real post. It leaves a `WRITING.md` file in your site folder with your personal steps.
 
-The full step-by-step walkthrough is in [skills/make-free-website/references/cms-obsidian.md](skills/make-free-website/references/cms-obsidian.md).
+The full step-by-step walkthrough is in [skills/free-website-skill/references/cms-obsidian.md](skills/free-website-skill/references/cms-obsidian.md).
 
 ## What the skill does for you
 
@@ -115,7 +115,7 @@ README.md                  You are here
 CHECKLIST.md               One-page printable to-do list
 opencode.json              Registers the skill when you open this repo in OpenCode
 LICENSE                    MIT
-skills/make-free-website/
+skills/free-website-skill/
   SKILL.md                 The guided workflow the AI follows
   references/
     domains.md             Registrars, prices, renewals, connecting a domain
