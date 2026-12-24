@@ -71,7 +71,7 @@ The full step-by-step walkthrough is in [skills/free-website-skill/references/cm
 ## What the skill does for you
 
 1. Checks your computer has Node.js (and helps install it if not).
-2. Asks what kind of site it is and designs a clean site from scratch, styled to any inspiration you share (screenshot, link, or words).
+2. Asks what kind of site it is and designs a clean site from scratch, styled to any inspiration you share (screenshot, link, or words — including your own current Squarespace/Wix site, rebuilt for free).
 3. Asks a few plain questions and writes down a one-page brief.
 4. Creates the Astro project, builds your pages and content, and gets it looking right.
 5. Checks the build, links, mobile layout, accessibility, and page metadata.
@@ -96,6 +96,8 @@ Safety notes: the agent never needs your passwords, login codes, or card details
 **Do I need paid Obsidian Sync?** No. GitHub is the sync; Obsidian itself is free, including for business use.
 
 **What if I want to change the design later?** Ask the agent — colors, fonts, layout, images, and page structure can all be changed. Bigger redesigns just take a bit more work.
+
+**I already have a site on Squarespace or Wix — can I rebuild it for free?** Yes. Paste the link (plus screenshots and your photos/text if it's hard for the agent to read) and the skill will use your current site as the design and content reference, then recreate it as a clean custom site on Cloudflare for $0. Expect a close style match, not a pixel-perfect copy — some builder features (stores, forms, member logins, booking) may need alternatives. Don't cancel your current plan until you've checked the new site and moved your domain.
 
 **Can I go beyond a simple static site later?** Yes — this is a starting point. The same Astro + Cloudflare setup can grow into a more open-ended personal site with animations, interactive visuals, a contact form (a small serverless function + email service), analytics, and more. See an example at <https://bensterne.com> (source: <https://github.com/bensterne/ben-site>). Some extras need a little server code or third-party accounts — ask the agent when you're ready.
 

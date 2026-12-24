@@ -80,7 +80,7 @@ git --version   # optional; needed only for GitHub steps later
 
 **Invite inspiration — ask this once before building** (skip only if they already shared a screenshot/link or said "you pick"):
 
-> Have a site or look you love? Drop a screenshot in your folder, paste a link, or describe the vibe — I'll style the site to match. If you don't have one, I'll start with a clean look and you can tell me what you think.
+> Have a site or look you love? Drop a screenshot in your folder, paste a link, or describe the vibe — I'll style the site to match. It can even be your current site on Squarespace or Wix — I can rebuild that for free. If you don't have one, I'll start with a clean look and you can tell me what you think.
 
 If they don't have one — or would rather not think about it yet — that's completely fine: **seeing a first draft is often the easiest way to find what you like.** The first preview is a draft to react to; ask what they think of it then.
 
@@ -88,7 +88,13 @@ If they don't have one — or would rather not think about it yet — that's com
   1. Images: if the current model can't read images, say so and ask for a short description of the look (or suggest switching to a vision-capable model) — never pretend to have seen an image. A link: try fetching the page (and its CSS) to read colors, fonts, and layout; if it can't be fetched or is mostly JavaScript, ask for a screenshot or a plain description.
   2. Pull out what matters: color palette, fonts/type feel, spacing and density, photo style, and the layout structure (hero, nav, cards, sections). Use the reference only as guidance — never ship the screenshot or the other site's assets.
   3. Turn it into the site's design in Phase 5: CSS custom properties for the palette, type choices, spacing, and section order — keeping readable contrast and a mobile-first layout.
-  4. Don't copy another site's branding, logo, photos, text, or code. Say plainly: "I'll get you a close match in style, not an exact pixel copy." Record the design notes in `SITE.md` (palette, fonts, vibe, reference note).
+  4. For a site that isn't theirs: don't copy its branding, logo, photos, text, or code — use it as style inspiration only. Say plainly: "I'll get you a close match in style, not an exact pixel copy." Record the design notes in `SITE.md` (palette, fonts, vibe, reference note).
+
+- **Their own current website on Squarespace, Wix, Webflow, WordPress, Carrd, etc.** → rebuild it as a free site:
+  1. Fetch the live URL (and CSS if accessible) to map its pages, palette, fonts, spacing, photo style, and section order. These builders are often JavaScript-heavy or block automated fetches — if the page won't load or looks empty, ask for full-page desktop + mobile screenshots, their logo/photos, and the text they want kept. Never pretend you saw a page you couldn't load.
+  2. Recreate the look and structure from scratch in Astro — clean original HTML/CSS, with none of the builder's scripts, trackers, or copied platform code. Reuse the user's own text, logo, and photos (they own them); ask them to provide the files if needed.
+  3. Rebuild the pages they actually use. Platform-specific features (store/checkout, member logins, booking, forms, blog comments) may not carry over — say which need a free alternative or a small serverless function, and don't promise a pixel-perfect copy.
+  4. They can cancel the paid builder only after checking the new site and moving their domain — never cancel anything yourself.
 
 **Demo request:** use the default layout for the site type they name (or a personal homepage if they have no preference), then follow Phase 3 → Demo mode (then Phase 4).
 
