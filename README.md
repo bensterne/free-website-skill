@@ -1,5 +1,10 @@
 # Make a website that costs $0 to run
 
+[![skills.sh](https://skills.sh/b/bensterne/free-website-skill)](https://skills.sh/bensterne/free-website-skill)
+[![Cisco Skill Scanner CI](https://github.com/bensterne/free-website-skill/actions/workflows/skill-security.yml/badge.svg?branch=main&event=push)](https://github.com/bensterne/free-website-skill/actions/workflows/skill-security.yml)
+[![NVIDIA Static Scan](https://github.com/bensterne/free-website-skill/actions/workflows/nvidia-static-scan.yml/badge.svg?branch=main&event=push)](https://github.com/bensterne/free-website-skill/actions/workflows/nvidia-static-scan.yml)
+[![Skill Validation](https://github.com/bensterne/free-website-skill/actions/workflows/skill-validation.yml/badge.svg?branch=main&event=push)](https://github.com/bensterne/free-website-skill/actions/workflows/skill-validation.yml)
+
 You can build a personal website, portfolio, blog, or small business site without paying
 for hosting, software, or AI. The only thing that might cost money is a web address
 (a domain name, usually about $10–12 a year). You can even start without one, using a

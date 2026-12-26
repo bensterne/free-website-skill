@@ -141,10 +141,10 @@ After setup, put a short `WRITING.md` in the site folder covering:
 
 1. Settings → **Community plugins** → **Turn off Restricted mode** → **Browse** → search for **Git** (by Vinzent03 / Obsidian Git) → **Install** → **Enable**. Only install this one plugin.
 2. Authentication: Obsidian will need to push to GitHub.
-   - Easiest: follow the plugin's prompt for HTTPS. When asked for a password, a GitHub password won't work — create a **fine-grained personal access token** at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens: limit it to **this one repository**, give **Contents: Read and write**, set a short expiry (e.g. 90 days). The user pastes it into Obsidian's prompt, never into chat. On macOS the plugin can use the system keychain; don't commit tokens anywhere.
+   - Easiest: follow the plugin's prompt for HTTPS. A GitHub password won't work — in GitHub, open Settings → Developer settings → **Fine-grained** and create a repository-scoped code limited to **this one repository**, with **Contents: Read and write** and a short expiry (e.g. 90 days). The user pastes that code into Obsidian's prompt, never into chat, and never commits it to the project.
    - Alternative: SSH key setup — offer only if the user knows SSH.
 3. Plugin settings: enable **auto pull on startup**; set **auto commit-and-sync** on an interval (e.g. every 10 minutes) or use the command palette action **Git: Commit-and-sync** when they finish writing.
-4. Make sure `.obsidian/plugins/obsidian-git/data.json` is in `.gitignore` (it can contain the token/local auth settings) — add it before the first commit if the plugin is installed later.
+4. Make sure `.obsidian/plugins/obsidian-git/data.json` is in `.gitignore` (it can contain local auth settings) — add it before the first commit if the plugin is installed later.
 
 **Option B — GitHub Desktop (manual, no token)**
 
