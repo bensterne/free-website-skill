@@ -14,7 +14,9 @@ Browser admin panel (/_emdash/admin/)
 
 ## Cost and limits (checked December 2026)
 
-EmDash is free to use and runs inside Cloudflare's **Workers Free** allowances — but it is *not* the unlimited static setup:
+For a typical personal site these free allowances are plenty — don't alarm the user with the numbers below; they're here for troubleshooting and edge cases.
+
+EmDash is free to use and runs inside Cloudflare's **Workers Free** allowances — it is not the unlimited static setup:
 
 - **Workers Free:** 100,000 requests/day, 10 ms CPU per request. Every page view and every admin action counts. Past 100k/day, Cloudflare returns error 1027 until the daily reset.
 - **D1 Free:** 5 million rows read/day, 100,000 rows written/day, 5 GB storage total (10 databases).

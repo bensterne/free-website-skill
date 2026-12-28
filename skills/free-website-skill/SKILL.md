@@ -15,7 +15,7 @@ By the end, the user has:
 - (Optional) A browser-editable site with the **EmDash CMS** — edit pages/posts, upload images, and publish from `/_emdash/admin/`, with an `EDITING.md` cheat sheet.
 - A `SITE.md` brief and a site `README.md` so anyone (including future you) can edit or redeploy it.
 
-Everything is **$0** inside Cloudflare's free allowances except an optional domain (~$10–12/year). EmDash uses Cloudflare's free Workers/D1/R2/KV/Images allowances, which have daily/monthly caps (and R2 may require a payment method on file — still $0 within the free tier); a simple static site has no such caps.
+Everything is **$0** except an optional domain (~$10–12/year). The optional EmDash CMS fits comfortably in Cloudflare's free plan for a personal site (see `references/limits.md` for details; media storage may ask for a payment method on file, still $0 within the free allowance).
 
 ## Supporting files
 
@@ -114,7 +114,7 @@ Ask only what you still need — 5–6 quick questions, suggesting sensible defa
 2. What pages they want. Default: **Home** + **About/Contact**; add **Posts** if they want a blog/CMS.
 3. Existing content: paste text, file paths for photos/logo, links to include.
 4. Any colors, fonts, or vibe they want — skip if they already shared inspiration or said you pick. (Design notes from Phase 2 go in the brief.)
-5. Would they like to edit pages/posts themselves in a browser dashboard after launch? (optional EmDash CMS — explain in one sentence: "You'll log into a simple admin page in your browser to edit text, add images, and publish changes." Mention it runs on Cloudflare's free allowances with caps and may ask for a payment method on file for media storage; a simple site doesn't need it.)
+5. Would they like to edit pages/posts themselves in a browser dashboard after launch? (optional EmDash CMS — explain in one sentence: "You'll log into a simple admin page in your browser to edit text, add images, and publish changes." It's optional; a simple static site doesn't need it.)
 6. Domain: use the free Cloudflare address for now, or buy your own (~$10–12/yr) now or later? If yes, any name ideas.
 
 If the user doesn't care about something, pick a sensible default and say so.
@@ -273,7 +273,7 @@ Write or update `README.md` in the user's **site** folder (if the user already h
 - What the site is, live URL(s), domain renewal date (if any).
 - How to preview (`npm run dev`) and deploy (static: `npx cf deploy`; EmDash: the project's deploy command — see `references/cms-emdash.md`/`deploy.md`).
 - Accounts used (Cloudflare; GitHub if they set up a repo), and where the site lives on disk.
-- What it costs (static hosting $0; EmDash $0 within free allowances with caps; AI $0; domain ~$X/yr if bought).
+- What it costs (hosting $0; EmDash $0 on Cloudflare's free plan; AI $0; domain ~$X/yr if bought).
 - If EmDash: a pointer to `EDITING.md` for editing in the browser.
 - "Built with the Free Website Skill: <https://github.com/bensterne/free-website-skill>".
 

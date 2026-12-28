@@ -24,7 +24,7 @@ No coding experience needed. You don't need to have used AI before. This page wa
 - [Cloudflare Workers free plan](https://workers.cloudflare.com/) — hosting
 - [EmDash](https://docs.emdashcms.com/) — optional: Cloudflare's open-source browser CMS for editing pages and posts on the site
 
-Everything is free inside Cloudflare's free limits: static hosting, HTTPS, the AI, and the base editing setup cost $0. The optional EmDash CMS also runs on Cloudflare's free allowances (with daily/monthly caps — and media storage may ask for a payment method on file; still $0 within the free allowance). Details on free limits and what isn't included: [skills/free-website-skill/references/limits.md](skills/free-website-skill/references/limits.md). Prices and free limits last checked **December 2026**.
+Everything is free: static hosting, HTTPS, the AI, and the EmDash CMS all fit comfortably in Cloudflare's free plan for a personal site. The only thing you might pay for is an optional domain. Details on free limits and what isn't included: [skills/free-website-skill/references/limits.md](skills/free-website-skill/references/limits.md). Prices and free limits last checked **December 2026**.
 
 ## Your to-do list
 
@@ -65,8 +65,8 @@ A CMS lets you change your site's text, images, and posts in a browser dashboard
 
 - **What you get:** a private admin page at `/_emdash/admin/` where you log in with a passkey (no password to remember), edit pages and posts, upload images, and click **Publish changes**.
 - **How it works:** the site becomes a small app on Cloudflare — content lives in Cloudflare D1 (database), media in Cloudflare R2 (storage), plus Workers KV, Images, and a scheduled task. For a personal site that fits inside Cloudflare's free allowances.
-- **What it costs:** $0 inside those allowances. Because it's a real app + database, the free plan has caps: 100,000 requests/visitors per day, daily D1 database reads/writes, media storage, and image transforms — and Cloudflare may ask for a payment method on file to enable media storage (still $0 within the allowance). A plain static site stays free with unlimited page views and no card. Details: [limits.md](skills/free-website-skill/references/limits.md).
-- **What's not on the free plan:** sandboxed/marketplace plugins (Workers Paid, $5/month) — the skill keeps them off.
+- **What it costs:** $0 — EmDash runs on Cloudflare's free plan, which has far more than a personal site needs. Cloudflare may ask for a payment method on file to turn on media storage; you still pay $0 within the free allowance. Details: [limits.md](skills/free-website-skill/references/limits.md).
+- **What's not included:** paid features like sandboxed plugins — you don't need them, and the skill leaves them off.
 - **How the skill sets it up:** it scaffolds the official EmDash Cloudflare template, customizes the look/content to match your site, deploys it, walks you through creating the admin account (the first person to finish setup becomes the admin), and leaves an `EDITING.md` file in your site folder with the login link and editing steps.
 
 Full walkthrough and free-tier details: [skills/free-website-skill/references/cms-emdash.md](skills/free-website-skill/references/cms-emdash.md).
@@ -96,7 +96,7 @@ Safety notes: the agent never needs your passwords, login codes, or card details
 
 **Can I sell things, have logins, or run a big database on this?** Not by default — this setup is for mostly-static sites (pages, portfolios, blogs). Static file requests are unmetered and free, which is why it stays $0. If you need server-side features later, the skill explains the limits and options.
 
-**Do I need a paid CMS?** No. EmDash is open source and runs on Cloudflare's free allowances for a personal site. Paid Cloudflare features (like sandboxed EmDash plugins) aren't needed and the skill leaves them off.
+**Do I need a paid CMS?** No. EmDash is open source and runs on Cloudflare's free plan, which is plenty for a personal site. Paid features (like sandboxed EmDash plugins) aren't needed and the skill leaves them off.
 
 **Do I need a new CMS if I want to edit later?** No — you can always edit by asking the agent. EmDash is only if you'd like a browser dashboard for pages, posts, and images.
 
