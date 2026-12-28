@@ -12,13 +12,13 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 - [ ] Type: `Use the Free Website Skill to build me a website: [describe the site you really want]` — include details, or share a screenshot (in the folder or in chat) or a link to a site you love and say "make it feel like this" (or ask for a demo instead)
 - [ ] Tell the skill what kind of site it is — personal homepage, portfolio, blog/writing, or small business/landing page — it designs your site from scratch around your request
 - [ ] Share inspiration if you have it — a screenshot in the folder or chat, a link to a site you love, or your own current Squarespace/Wix site to rebuild for free — or just react to the first draft (seeing it often makes the direction obvious). The skill styles the site to match (close in style, not a copy; image understanding needs a model that accepts images) — colors, fonts, layout, images, and text can all be changed
-- [ ] Answer the skill's questions (content, pages, whether you want a blog/CMS)
+- [ ] Answer the skill's questions (content, pages, whether you want a blog, whether you want the optional EmDash browser editor)
 - [ ] If asked: install Node.js 22.23.4+ from <https://nodejs.org> (the skill helps)
 - [ ] Look at the preview (`http://localhost:4321`) and tell the agent what you think of the design — request changes until you like it
 
 ## Publish it
 
-- [ ] Create a free Cloudflare account at <https://dash.cloudflare.com/sign-up> (no credit card) when the agent asks
+- [ ] Create a free Cloudflare account at <https://dash.cloudflare.com/sign-up> (no card needed for a static site; EmDash may ask for a payment method to enable media storage — still $0 within the free allowance) when the agent asks
 - [ ] Sign in to Cloudflare in your browser when the agent shows you a link and code (`npx cf auth login`)
 - [ ] Let the agent publish (`npx cf deploy`)
 - [ ] Open your live `https://your-site.workers.dev` link and check it on your phone
@@ -31,23 +31,24 @@ A simple website that costs nothing to run. Only a domain (optional) costs money
 - [ ] Verify `https://your-name.com` works (and `www` if you added it)
 - [ ] Note the renewal date (auto-renews each year)
 
-## Optional: write posts yourself with Obsidian (free CMS)
+## Optional: edit in the browser with EmDash (free CMS)
 
-- [ ] Create a free GitHub account at <https://github.com>
-- [ ] Agent puts your site on GitHub and connects Workers Builds (auto-publish on push)
-- [ ] Install Obsidian from <https://obsidian.md> and open your website folder as a vault
-- [ ] Obsidian settings: new notes go to the posts folder, attachments to an `images` subfolder, turn off Wikilinks
-- [ ] Enable the **Templates** core plugin and point it at `templates/`
-- [ ] Install the **Git** community plugin (obsidian-git) — or use GitHub Desktop instead
-- [ ] Write a test post from the template and publish it
-- [ ] Watch Cloudflare rebuild and see the post live (usually 1–3 minutes)
-- [ ] Keep the `WRITING.md` file the agent writes in your site folder
+- [ ] Tell the skill you want the EmDash CMS when it asks (or ask it to add EmDash)
+- [ ] Let the agent build and deploy your EmDash site
+- [ ] If you're buying a domain, connect it before the EmDash setup step
+- [ ] Open `https://<your-site>/_emdash/admin/` and finish setup — the first person to finish becomes the admin, so do it right away
+- [ ] Create your passkey when your browser/device prompts (this is your login)
+- [ ] Edit a page or post → Save → **Publish changes**, and check it on the live site
+- [ ] Upload a test image and confirm it appears
+- [ ] When ready, use the go-live setting so search engines can find the site (new sites start hidden)
+- [ ] Keep `.env` / `EMDASH_ENCRYPTION_KEY` backed up privately (never commit it)
+- [ ] Keep the `EDITING.md` file the agent writes in your site folder
 
 ## Later
 
 - [ ] To change the site: reopen its folder in OpenCode and describe the change
-- [ ] Without GitHub: ask the agent to run `npx cf deploy` again
-- [ ] With GitHub: push the change (Obsidian Git or GitHub Desktop) and wait for the automatic deploy
+- [ ] Ask the agent to publish your changes again
+- [ ] With EmDash: log into `/_emdash/admin/` to edit pages, posts, and images yourself
 - [ ] Renew your domain each year (or keep using the free `workers.dev` address)
 - [ ] Want to go further later (animations, interactive visuals, a contact form, analytics)? Ask the agent — an example of a more open-ended personal site: <https://bensterne.com> (source: <https://github.com/bensterne/ben-site>)
 

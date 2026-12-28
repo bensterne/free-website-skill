@@ -7,12 +7,12 @@ the user, open the official link and confirm before quoting it.
 
 | Item | Free allowance | Why it matters here |
 | --- | --- | --- |
-| Static asset requests | **Free and unlimited** | Every page, image, CSS, and JS file is a static asset. Your site does not hit the request cap. |
+| Static asset requests (static site) | **Free and unlimited** | Every page, image, CSS, and JS file is a static asset. A static site does not hit the request cap. |
 | Storing static assets | **No additional charge** | Your built site lives on Cloudflare's network at no cost. |
-| Worker script requests | 100,000 per day (then 429 errors) | Only applies if you add server-side code. An assets-only site never invokes the Worker script unless you add `run_worker_first`. |
+| Worker script requests | 100,000 per day (then error 1027) | Applies to server-side code — including **EmDash sites**, where every page view and admin action counts. An assets-only static site never invokes the Worker script. |
 | Workers Builds (GitHub auto-deploy) | 3,000 build minutes/month, 1 concurrent build, 20-min timeout | Enough for a personal site rebuilding many times a day. |
 | Custom domains + HTTPS | Included on the free plan | Add your own domain at no hosting cost. |
-| Credit card | Not required for the free plan | Sign-up needs only an email. |
+| Credit card | Not required for a static site | EmDash uses R2 for media; Cloudflare may ask for a payment method on file to enable R2 (still $0 within the free allowance). |
 
 Sources: <https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/> · <https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/> · <https://developers.cloudflare.com/workers/platform/pricing/>
 
@@ -42,16 +42,22 @@ Sources: <https://developers.cloudflare.com/workers/static-assets/billing-and-li
 
 Sources: <https://opencode.ai/> · <https://opencode.ai/docs/models/> · <https://opencode.ai/docs/console/models/>
 
-## Writing/editing — Obsidian + GitHub + Obsidian Git
+## Editing your site — EmDash CMS (optional, built for Astro on Cloudflare)
 
 | Item | Details |
 | --- | --- |
-| Obsidian | Free to use (including personal and commercial use). Optional paid Sync/Publish services exist but are **not needed** — GitHub is your sync. |
-| Obsidian Git community plugin | Free and open source (MIT). Lets Obsidian commit and push your vault to GitHub on a schedule or on demand. |
-| GitHub | Free accounts include unlimited public and private repositories. Workers Builds can connect either. |
-| Workers Builds | See the 3,000 free minutes/month above. |
+| EmDash | Open-source CMS for Astro (stable core). Admin panel at `/_emdash/admin/`: edit pages/posts, upload media, publish, schedule posts. Runs as a Cloudflare Worker with D1 (content), R2 (media), KV (sessions), Images, and a Cron Trigger. $0 inside Cloudflare's free allowances. |
+| Workers Free cap | 100,000 requests/day and 10 ms CPU per request. Every page view and admin action counts. Over the cap returns error 1027 until the UTC daily reset. |
+| D1 Free | 5 million rows read/day, 100,000 rows written/day, 5 GB storage total (10 databases). |
+| R2 Free | 10 GB-month storage, 1 million Class A (writes) and 10 million Class B (reads) per month. R2 may require a payment method on file to enable (still $0 within the allowance). |
+| KV Free | 100,000 reads/day, 1,000 writes/day, 1 GB. |
+| Images Free | 5,000 unique transformations/month; cached transforms continue, new ones fail after that. |
+| Cron | Template schedule `* * * * *` = 1,440 invocations/day. |
+| Not on the free plan | Sandboxed/marketplace plugins (Dynamic Workers — Workers Paid $5/month only), site import/export (needs Workers Paid CPU), bigger D1/limits, more co-editing headroom. Keep plugins off and never add billing. |
+| Setup security | First person to finish the admin setup wizard becomes the administrator — do it right after deploying. Admin login uses a passkey tied to the site address; set up on the final custom domain (or set `EMDASH_SITE_URL` before setup). Keep `.env` (`EMDASH_ENCRYPTION_KEY`) private and backed up. |
+| Trade-off | A static site is simpler and has no request/CPU caps. EmDash adds a browser dashboard at the cost of a small database/media store and daily/monthly free limits. |
 
-Sources: <https://obsidian.md> · <https://github.com/Vinzent03/obsidian-git> · <https://github.com/pricing>
+Sources: <https://docs.emdashcms.com/> · <https://docs.emdashcms.com/deployment/cloudflare/> · <https://developers.cloudflare.com/workers/framework-guides/web-apps/emdash/> · <https://developers.cloudflare.com/workers/platform/pricing/> · <https://developers.cloudflare.com/d1/platform/pricing/> · <https://developers.cloudflare.com/r2/pricing/> · <https://developers.cloudflare.com/kv/platform/pricing/>
 
 ## Domains — the only possible cost
 
@@ -76,7 +82,7 @@ See `domains.md` for renewals and first-year-bargain warnings. Always confirm pr
 - **Online shops, logins, payments, comment systems, or large databases** need server-side code or third-party services. Static hosting stays free, but those add-ons may have their own free tiers or costs — research current terms before recommending one.
 - **Contact forms** on a static site need a third-party form service (some have free tiers) or a simple `mailto:` link. Don't add one without checking its current free limits and privacy policy.
 - **Large video/media libraries** — keep images compressed; for heavy media use a service designed for it (limits vary).
-- **Editing tools inside the browser** — the free CMS here is local (Obsidian + Git). There are free web-based git CMS options, but they're out of scope unless the user asks.
+- **Editing tools inside the browser** — covered for basic editing by the optional EmDash CMS above (within its free-tier limits). Advanced features like sandboxed plugins or site import/export need Workers Paid ($5/month).
 
 ## Maintenance note for contributors
 

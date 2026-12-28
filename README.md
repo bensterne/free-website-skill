@@ -22,9 +22,9 @@ No coding experience needed. You don't need to have used AI before. This page wa
 - [Astro](https://astro.build) — website builder
 - [Node.js](https://nodejs.org) — the engine that runs Astro and builds your site (v22.23.4 or newer; the skill checks it, and helps you install it if needed)
 - [Cloudflare Workers free plan](https://workers.cloudflare.com/) — hosting
-- [Obsidian](https://obsidian.md) — optional: free writing app, used as your simple CMS
+- [EmDash](https://docs.emdashcms.com/) — optional: Cloudflare's open-source browser CMS for editing pages and posts on the site
 
-Everything is free except the optional domain: hosting, HTTPS, the AI, and the editing setup cost $0. Details on free limits and what isn't included: [skills/free-website-skill/references/limits.md](skills/free-website-skill/references/limits.md). Prices and free limits last checked **December 2026**.
+Everything is free inside Cloudflare's free limits: static hosting, HTTPS, the AI, and the base editing setup cost $0. The optional EmDash CMS also runs on Cloudflare's free allowances (with daily/monthly caps — and media storage may ask for a payment method on file; still $0 within the free allowance). Details on free limits and what isn't included: [skills/free-website-skill/references/limits.md](skills/free-website-skill/references/limits.md). Prices and free limits last checked **December 2026**.
 
 ## Your to-do list
 
@@ -41,8 +41,8 @@ A condensed copy is in [CHECKLIST.md](CHECKLIST.md) if you want to print it or p
 6. **Start the skill. Request the site you really want.** In the chat, paste this prompt:
    > Use the Free Website Skill to build me a website: [describe the site you want with as much or as little detail as you want.]
 
-   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, designs it from scratch around your request and any inspiration you shared, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost` and tell the agent what you think of the look (colors, fonts, layout), then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and Obsidian.
-7. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up GitHub, edits publish automatically; otherwise ask the agent to run `npx cf deploy` again.
+   The skill takes it from there: it checks your computer has what it needs (and helps you install Node.js if not), asks what kind of site it is, designs it from scratch around your request and any inspiration you shared, asks a few quick questions, and builds your site. You'll preview it in your browser at `localhost` and tell the agent what you think of the look (colors, fonts, layout), then it walks you through a free Cloudflare account and publishing — and optionally a custom domain and the EmDash browser CMS.
+7. **Making changes later.** Reopen the site folder in your coding agent and say what you want ("change the background to cream", "add a contact page"). If you set up the optional EmDash CMS, you can also log into your admin link to edit pages/posts in the browser. Otherwise ask the agent to publish your changes again.
 
 ## Where to buy a domain
 
@@ -59,19 +59,17 @@ Tips for picking a name: short, easy to spell out loud, no hyphens or numbers if
 
 Full domain guide, including how to connect one to Cloudflare: [skills/free-website-skill/references/domains.md](skills/free-website-skill/references/domains.md).
 
-## Editing your site with Obsidian (free CMS)
+## Editing your site in the browser with EmDash (optional CMS)
 
-A CMS is just a way to edit your site's content without touching code. The free version here is:
+A CMS lets you change your site's text, images, and posts in a browser dashboard instead of asking the AI each time. This skill supports **EmDash**, Cloudflare's open-source CMS built for Astro.
 
-**Obsidian (write a Markdown file) → GitHub (free backup) → Cloudflare Workers Builds (rebuilds and publishes automatically)**
+- **What you get:** a private admin page at `/_emdash/admin/` where you log in with a passkey (no password to remember), edit pages and posts, upload images, and click **Publish changes**.
+- **How it works:** the site becomes a small app on Cloudflare — content lives in Cloudflare D1 (database), media in Cloudflare R2 (storage), plus Workers KV, Images, and a scheduled task. For a personal site that fits inside Cloudflare's free allowances.
+- **What it costs:** $0 inside those allowances. Because it's a real app + database, the free plan has caps: 100,000 requests/visitors per day, daily D1 database reads/writes, media storage, and image transforms — and Cloudflare may ask for a payment method on file to enable media storage (still $0 within the allowance). A plain static site stays free with unlimited page views and no card. Details: [limits.md](skills/free-website-skill/references/limits.md).
+- **What's not on the free plan:** sandboxed/marketplace plugins (Workers Paid, $5/month) — the skill keeps them off.
+- **How the skill sets it up:** it scaffolds the official EmDash Cloudflare template, customizes the look/content to match your site, deploys it, walks you through creating the admin account (the first person to finish setup becomes the admin), and leaves an `EDITING.md` file in your site folder with the login link and editing steps.
 
-- Posts are plain Markdown files inside your website folder. No database, no server, no subscription.
-- You write in Obsidian on your computer, with a ready-made post template (title, date, description, tags).
-- When you save and sync, GitHub receives the change and Cloudflare rebuilds the site — usually live in a minute or two.
-- It's all $0: Obsidian is free, the Obsidian Git plugin is free, GitHub is free, and Workers Builds includes 3,000 free build minutes every month.
-- The skill sets everything up with you: it prepares the posts folder + template, puts the site on GitHub, switches on automatic deploys, helps you install Obsidian and the Git plugin (or uses GitHub Desktop if you'd rather avoid tokens), and tests a real post. It leaves a `WRITING.md` file in your site folder with your personal steps.
-
-The full step-by-step walkthrough is in [skills/free-website-skill/references/cms-obsidian.md](skills/free-website-skill/references/cms-obsidian.md).
+Full walkthrough and free-tier details: [skills/free-website-skill/references/cms-emdash.md](skills/free-website-skill/references/cms-emdash.md).
 
 ## What the skill does for you
 
@@ -82,7 +80,7 @@ The full step-by-step walkthrough is in [skills/free-website-skill/references/cm
 5. Checks the build, links, mobile layout, accessibility, and page metadata.
 6. Signs you in to Cloudflare (in your browser) and publishes the site for free.
 7. Optionally helps you buy and connect a domain.
-8. Optionally sets up GitHub auto-publishing and the Obsidian writing workflow.
+8. Optionally sets up EmDash, a browser CMS on Cloudflare, so you can edit pages and posts yourself.
 
 Safety notes: the agent never needs your passwords, login codes, or card details — you type those into your own browser. It won't buy anything or change to a paid plan without asking you first. Your files stay on your computer.
 
@@ -92,13 +90,15 @@ Safety notes: the agent never needs your passwords, login codes, or card details
 
 **Do I need a terminal?** No. OpenCode Desktop and its built-in browser flow are enough.
 
-**Do I need GitHub?** Only for automatic publishing and the Obsidian CMS. Without GitHub you can still edit by asking OpenCode and running the deploy command.
+**Do I need GitHub?** No. It's not needed for the site, publishing, or EmDash — only an optional extra for backing up code or auto-deploying a static site.
 
 **What if I run out of free AI requests?** Free models have daily limits. Switch to another free model in the model picker, or try again later. Hosting is unaffected. OpenCode also has an optional $10/month plan; it's not required.
 
 **Can I sell things, have logins, or run a big database on this?** Not by default — this setup is for mostly-static sites (pages, portfolios, blogs). Static file requests are unmetered and free, which is why it stays $0. If you need server-side features later, the skill explains the limits and options.
 
-**Do I need paid Obsidian Sync?** No. GitHub is the sync; Obsidian itself is free, including for business use.
+**Do I need a paid CMS?** No. EmDash is open source and runs on Cloudflare's free allowances for a personal site. Paid Cloudflare features (like sandboxed EmDash plugins) aren't needed and the skill leaves them off.
+
+**Do I need a new CMS if I want to edit later?** No — you can always edit by asking the agent. EmDash is only if you'd like a browser dashboard for pages, posts, and images.
 
 **What if I want to change the design later?** Ask the agent — colors, fonts, layout, images, and page structure can all be changed. Bigger redesigns just take a bit more work.
 
@@ -121,7 +121,7 @@ skills/free-website-skill/
     domains.md             Registrars, prices, renewals, connecting a domain
     deploy.md              Cloudflare login, deploy, custom domain, auto-deploy, troubleshooting
     limits.md              What's free, the limits, and when to re-check
-    cms-obsidian.md        GitHub + Workers Builds + Obsidian CMS walkthrough
+    cms-emdash.md          EmDash browser CMS setup, editing, and limits
 ```
 
 Contributions welcome — especially re-verifying prices and free-tier limits, testing the workflow on a clean machine, and improving the site-building and design guidance. Please update the "checked" dates when you verify numbers.

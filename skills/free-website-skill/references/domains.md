@@ -56,7 +56,7 @@ The user must be signed in to Cloudflare in their own browser. Don't ask for the
 2. In the Cloudflare dashboard: **Workers & Pages** → select the site's Worker → **Settings** → **Domains & Routes** → **Add** → **Custom domain**.
 3. Enter the domain (e.g. `example.com`), confirm, and wait for the certificate/DNS to show as active (usually a minute or two).
 4. Repeat for `www.example.com` so both work (simplest for beginners). Alternatively set up a redirect from one to the other with a Redirect Rule.
-5. Update `site` in the Astro config to `https://example.com`, rebuild, and redeploy (`npx cf deploy`). Verify with `curl -I https://example.com` and by opening it in a browser.
+5. Point the site at the domain: for a static site, update `site` in the Astro config to `https://example.com`, rebuild, and redeploy (`npx cf deploy`). For an EmDash site, the domain connection is enough — deploy if the template puts domains in config — and complete (or finish) the EmDash admin setup on the new domain; passkeys only work on the hostname where they were created. Verify with `curl -I https://example.com` and by opening it in a browser.
 
 ### If bought elsewhere (e.g. Porkbun)
 
@@ -66,11 +66,12 @@ Option A — move DNS to Cloudflare (needed for Workers custom domains):
 2. At the registrar (e.g. Porkbun → domain → **Authoritative Nameservers**), replace the existing nameservers with Cloudflare's. Save.
 3. Wait for Cloudflare to mark the zone **Active** (minutes to a few hours, occasionally up to 24 hours).
 4. Then follow the **Domains & Routes → Add → Custom domain** steps above for `example.com` and `www.example.com`.
-5. Update `site` in the Astro config, rebuild, redeploy, verify HTTPS.
+5. Point the site at the domain as above (static: update `site` in the Astro config; EmDash: set `EMDASH_SITE_URL` to the final domain before setup or run the EmDash setup on it), rebuild/redeploy if needed, verify HTTPS.
 
 Notes:
 
 - Custom domains on Workers require the domain's DNS to be managed by Cloudflare, so pointing a CNAME at `workers.dev` from another DNS provider is not the path to recommend.
+- EmDash sites: connect the custom domain before completing the EmDash setup wizard so the admin passkey is tied to the final address (or set `EMDASH_SITE_URL` to it before setup). Changing domains later means signing in on the old address and adding a new passkey.
 - If Cloudflare shows "pending" for a long time, check: nameservers actually changed at the registrar, the zone is Active in Cloudflare, the domain hasn't expired, and the ICANN verification email was confirmed.
 - HTTPS certificates are issued automatically and free.
 
