@@ -1,4 +1,6 @@
-# EmDash CMS: edit your site in the browser
+# EmDash CMS (optional): edit your site in the browser
+
+EmDash is an optional add-on. If the user didn't ask for a browser dashboard, the default static site needs none of this.
 
 **EmDash** is Cloudflare's open-source content management system for Astro. With it, the site has a browser admin panel at `/_emdash/admin/` where the owner can edit pages and posts, upload media, and publish changes — no code editor or GitHub needed.
 
