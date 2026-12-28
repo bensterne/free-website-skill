@@ -43,14 +43,14 @@ Use the official Cloudflare starter instead of the plain Astro minimal project. 
 | Blog / writing | `--template cloudflare:blog` |
 | Small business / landing page | `--template cloudflare:marketing` |
 
-- **Non-empty folder** (the user put files in it): scaffold in a temp dir and merge, same collision rules as `SKILL.md` Phase 4 — never overwrite the user's files.
+- **Non-empty folder or empty folder:** `create-emdash` takes a project name (lowercase letters, numbers, hyphens — not a path), so always scaffold in an empty temp folder using the name `site` and merge into `$SITE` without overwriting the user's files:
   ```bash
   TMP="$(mktemp -d)"
-  npm create emdash@latest -- "$TMP/site" --template cloudflare:<template> --yes
+  cd "$TMP"
+  npm create emdash@latest -- site --template cloudflare:<template> --no-install --no-sandboxed-plugins --yes
   ```
-  Check `npm create emdash@latest -- --help` if a flag differs. If it asks about sandboxed plugins, answer **No**. If it asks about installing dependencies, after merging run `npm install` in `$SITE` yourself.
-- **Empty folder:** run it directly against the folder.
-- Merge into `$SITE` checking for collisions (`README.md`, `.gitignore`, `.env`, `package.json`, etc.), then remove the temp dir.
+  Check `npm create emdash@latest -- --help` if a flag differs. Check for collisions (`README.md`, `.gitignore`, `AGENTS.md`, `.env`, `package.json`, `cloudflare.config.ts`, `.claude`, `.agents`, `.cursor`, `.vscode`, `seed`, `src`) and ask before changing user files. Copy non-colliding files in (`cp -a "$TMP/site/." "$SITE/"` when safe), then `rm -rf "$TMP"`. Keeping `--no-sandboxed-plugins` guarantees the paid-only sandbox stays off; the template comments out `LOADER` in `cloudflare.config.ts`.
+- The generated project includes `cloudflare.config.ts` (with D1/R2/cron/Durable Object bindings and `cf` in devDependencies), `src/worker.ts`, `seed/seed.json`, `npm run deploy` (`astro build && cf deploy --prebuilt`), and `.env`.
 - The scaffolder writes a generated `EMDASH_ENCRYPTION_KEY` into `.env`. **Never commit `.env`**; make sure `.gitignore` includes `.env`/`.env.*`, and tell the user to keep a backup of that file somewhere safe (without it, encrypted plugin settings can't be recovered). Do not print the key to the user or chat.
 
 ### 2. Understand the scaffolded Cloudflare setup (don't replace it with static config)

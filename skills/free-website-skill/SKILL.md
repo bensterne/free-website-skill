@@ -132,14 +132,15 @@ Pick the location: if the session is open in a folder the user made for the site
 Read `references/cms-emdash.md` first and follow its setup. Use the official EmDash Cloudflare starter instead of the minimal Astro project:
 
 - Pick the template closest to the site type: `cloudflare:starter` (personal homepage), `cloudflare:portfolio`, `cloudflare:blog`, or `cloudflare:marketing` (small business/landing).
-- `create-emdash` may refuse a non-empty target or create a nested folder (like create-astro). Always scaffold in a temp folder, check collisions, and merge into `$SITE` without overwriting the user's files:
+- `create-emdash` takes a **project name** (lowercase letters, numbers, hyphens — not a path), so always scaffold in a temp folder with the name `site`, then merge into `$SITE`:
   ```bash
   TMP="$(mktemp -d)"
-  npm create emdash@latest -- "$TMP/site" --template cloudflare:<template> --yes
-  for f in README.md .gitignore package.json cloudflare.config.ts wrangler.jsonc; do [ -e "$SITE/$f" ] && echo "collision: $f"; done
+  cd "$TMP"
+  npm create emdash@latest -- site --template cloudflare:<template> --no-install --no-sandboxed-plugins --yes
+  for f in README.md .gitignore AGENTS.md package.json cloudflare.config.ts; do [ -e "$SITE/$f" ] && echo "collision: $f"; done
   ```
-  Also check for an existing `.env` and ask before touching it; treat any collision with a user file the same way.
-  Ask before replacing anything the user wrote; copy non-colliding files in (`cp -a "$TMP/site/." "$SITE/"` when safe), then `rm -rf "$TMP"`. If a flag differs, check `npm create emdash@latest -- --help`. If prompted about sandboxed plugins, answer **No**.
+  Also check for existing `.env`, `.claude`, `.agents`, `.cursor`, `.vscode`, `seed`, or `src` in `$SITE` and ask before touching them. Copy non-colliding files in (`cp -a "$TMP/site/." "$SITE/"` when safe), then `rm -rf "$TMP"`. If a flag differs, check `npm create emdash@latest -- --help`.
+  - The template creates `cloudflare.config.ts` (with `cf` in devDependencies and `npm run deploy` = `astro build && cf deploy --prebuilt`) plus `src/worker.ts`, `seed/seed.json`, EmDash content, and an admin setup. Starter template is for personal homepages; `blog`, `marketing`, `portfolio` match the other site types. Keeping `--no-sandboxed-plugins` keeps the paid-only `LOADER`/sandbox disabled.
 - Keep the template's Cloudflare configuration and Worker entrypoint as generated (`cloudflare.config.ts` + `src/worker.ts` on `@astrojs/cloudflare` 15, or `wrangler.jsonc` on older templates). **Do not** replace it with the static assets-only config below.
 - The scaffold writes a generated `EMDASH_ENCRYPTION_KEY` into `.env`. Never print it or commit `.env`; ensure `.gitignore` includes `.env`/`.env.*`, `node_modules/`, `dist/`, `.astro/`, `.cloudflare/`, `.DS_Store`, and any reference/screenshot files. Tell the user to keep a backup of `.env` somewhere safe outside the project.
 - Run `npm install` and `npm run build` in `$SITE`; fix baseline issues. Then continue to Phase 5 (customize pages, styles, and the seed/content model). Don't create a local Markdown posts collection for EmDash.
